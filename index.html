@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c10">
+  <title>白宇航 · 个人作品集</title>
+  <meta name="description" content="白宇航的交互开发作品集，收录 Unity 游戏、民俗体验馆、AIoT 仿真、数字农业与古建筑三维交互项目。">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/yiguang.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="gongque.js"></script>
+  <script defer src="projects.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M5.5 4.7a1.6 1.6 0 0 1 2.42-1.38L20 10.61a1.61 1.61 0 0 1 0 2.78L7.92 20.68a1.6 1.6 0 0 1-2.42-1.38z"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M5.5 18.5 18 6M6.8 6H18v11.2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 7.1 5.8a2.2 2.2 0 0 0 2.8 0L20.5 6"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><path d="M8.5 5.5h7C19 5.5 20 7 21 11.4l1 5c.6 3.3-2 4.3-4.3 1.8L15.5 16h-7l-2.2 2.2C4 20.7 1.4 19.7 2 16.4l1-5C4 7 5 5.5 8.5 5.5Z"/><path d="M6 10.8h4m-2-2v4m7.3-1.1h.2m2.1-2h.2"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 1.8 9 5.1v10.2l-9 5.1-9-5.1V6.9L12 1.8ZM3 7l9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9ZM9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.7 2.1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0V3Zm0 2H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v5m-4 1h8"/></symbol>
+  </svg>
+
+  <main class="showcase" id="showcase">
+    <div id="art" aria-hidden="true"></div>
+    <header class="header wrap">
+      <a class="brand" href="./index.html" aria-label="白宇航的作品集首页">
+        <img src="assets/mark.svg" alt="" width="38" height="40">
+        <span>白宇航</span><span class="brand-note">个人作品集</span>
+      </a>
+      <nav aria-label="主导航">
+        <button class="nav-link active" id="works" aria-current="page">项目展示</button>
+        <button class="nav-link" id="about">关于我</button>
+        <button class="contact-link" id="contact" aria-label="联系我">
+          <svg aria-hidden="true"><use href="#i-mail"/></svg><span>联系我</span>
+        </button>
+      </nav>
+    </header>
+    <section class="hero wrap" aria-label="当前项目" aria-roledescription="轮播图">
+      <div id="feature">
+        <div aria-live="polite" aria-atomic="true">
+          <div class="genre" id="genre"></div>
+          <h1 id="title">遗光秘钥</h1>
+          <p id="summary"></p>
+        </div>
+        <div class="actions">
+          <button id="play" class="btn primary"><svg aria-hidden="true"><use href="#i-play"/></svg>播放演示</button>
+          <button id="more" class="btn secondary">项目详情<svg aria-hidden="true"><use href="#i-open"/></svg></button>
+          <span id="pending" hidden>演示视频待补充</span>
+        </div>
+      </div>
+    </section>
+    <section class="gallery wrap" aria-labelledby="gallery-title">
+      <div class="gallery-head">
+        <h2 id="gallery-title"><svg aria-hidden="true"><use href="#i-grid"/></svg>全部项目</h2>
+        <div class="controls">
+          <div class="meter" aria-hidden="true">
+            <strong id="index">01</strong><span class="line"></span><span id="count">05</span>
+          </div>
+          <button id="prev" class="round" aria-label="上一个项目"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button id="next" class="round" aria-label="下一个项目"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="rail" id="rail"></div>
+    </section>
+    <noscript>请启用 JavaScript 以切换项目并播放视频。</noscript>
+  </main>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="panel-content">
+      <button class="round close" id="close" aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div id="content"></div>
+    </div>
+  </dialog>
+</body>
+</html>
