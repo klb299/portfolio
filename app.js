@@ -10,6 +10,8 @@ const art = byId('art');
 const rail = byId('rail');
 const content = byId('content');
 let selected = -1;
+byId('count').textContent = pad(projects.length);
+rail.style.setProperty('--columns', projects.length);
 
 projects.forEach((p, i) => {
   const cover = new Image();
@@ -21,9 +23,10 @@ projects.forEach((p, i) => {
 
   const tile = document.createElement('button');
   tile.className = 'tile';
-  tile.setAttribute('aria-label', p.name + (p.duration ? '，演示时长 ' + p.duration : '，演示视频待补充'));
+  tile.setAttribute('aria-label', p.name + (p.duration ? '，时长 ' + p.duration : '，演示视频待补充'));
   tile.setAttribute('aria-controls', 'feature');
   tile.append(cover.cloneNode());
+  if (p.film) tile.classList.add('film');
   tile.insertAdjacentHTML('beforeend', `<strong>${p.name}</strong><span class="time">${p.duration
     ? icon('play') + p.duration
     : icon('clock') + '待补充'}</span>`);
@@ -54,6 +57,9 @@ function choose(index, initial = false) {
   art.style.setProperty('--middle', p.light ? '.7' : '.25');
   byId('genre').innerHTML = icon(p.icon) + p.category + '<span class="sep"></span>' + p.platform;
   byId('title').textContent = p.name;
+  byId('title').classList.toggle('long-title', p.name.length > 5);
+  byId('play').lastChild.textContent = p.film ? '播放混剪' : '播放演示';
+  byId('more').firstChild.textContent = p.film ? '剪辑详情' : '项目详情';
   const split = p.summary.indexOf('。') + 1;
   byId('summary').replaceChildren(p.summary.slice(0, split), document.createElement('br'), p.summary.slice(split));
   byId('play').hidden = !p.duration;
@@ -77,11 +83,14 @@ function choose(index, initial = false) {
 function readLocation() {
   const match = projects.findIndex(p => p.id === location.hash.slice(1));
   choose(Math.max(0, match), true);
-  if (match > 0 && rail.scrollWidth > rail.clientWidth) {
-    rail.scrollLeft = rail.children[match].offsetLeft - rail.children[0].offsetLeft;
-  }
+  alignRail();
+}
+function alignRail() {
+  if (rail.scrollWidth <= rail.clientWidth) return;
+  rail.scrollLeft = rail.children[selected].offsetLeft - rail.children[0].offsetLeft;
 }
 readLocation();
+window.addEventListener('load', () => requestAnimationFrame(alignRail), {once:true});
 window.addEventListener('hashchange', readLocation);
 byId('works').onclick = showIndex;
 byId('prev').onclick = () => choose(selected - 1);
@@ -146,13 +155,13 @@ function showDetails() {
     <p class="subtitle">${p.subtitle}</p>
     ${tags(p.tools)}
     ${p.role ? `<h3>我的工作<span>${p.role}</span></h3><p>${p.work}</p>` : ''}
-    <h3>${p.id === 'gongque' ? '模型优化' : '项目介绍'}</h3>
+    <h3>${p.film ? '画面来源' : p.id === 'gongque' ? '模型优化' : '项目介绍'}</h3>
     <p>${p.detail}${p.role ? '' : p.work}</p>
     ${p.award ? `<p class="achievement">${icon('cup')}${p.award}</p>` : ''}
-    ${chapters ? `<h3>演示片段</h3><div class="chapters">${chapters}</div>` : ''}
+    ${chapters ? `<h3>${p.film ? '混剪片段' : '演示片段'}</h3><div class="chapters">${chapters}</div>` : ''}
     <div class="panel-foot">
-      ${p.duration ? `<button class="btn primary" id="full">${icon('play')}播放完整演示</button>` : '<p>演示视频待补充</p>'}
-      <small>${p.concept ? '项目封面为 AI 生成的概念图' : '项目封面截自演示视频'}</small>
+      ${p.duration ? `<button class="btn primary" id="full">${icon('play')}${p.film ? '播放完整混剪' : '播放完整演示'}</button>` : '<p>演示视频待补充</p>'}
+      <small>${p.film ? '封面截自混剪作品' : p.concept ? '项目封面为 AI 生成的概念图' : '项目封面截自演示视频'}</small>
     </div>`);
   panel.querySelectorAll('.chapter').forEach(b => b.onclick = () => playDemo(+b.dataset.start, true));
   if (p.duration) byId('full').onclick = () => playDemo(0, true);
@@ -163,12 +172,12 @@ function playDemo(start = 0, fromDetails = false) {
   if (!p.duration) return;
   const src = 'media/' + p.id + '.mp4';
   openPanel('cinema', `
-    <h2 id="panel-title">${p.name}<span>演示视频</span></h2>
-    <video id="movie" aria-label="${p.name}项目演示" playsinline controls preload="metadata"></video>
+    <h2 id="panel-title">${p.name}<span>${p.film ? '剪映独立剪辑' : '演示视频'}</span></h2>
+    <video id="movie" aria-label="${p.name}${p.film ? '混剪' : '项目演示'}" playsinline controls preload="metadata"></video>
     <p id="play-error" role="status" hidden>视频暂时无法播放，可以<a href="${src}" target="_blank" rel="noopener">单独打开视频</a>。</p>
     <div class="jumps">
       ${p.chapters.map(([seconds, name]) => `<button class="jump" data-start="${seconds}"><span>${stamp(seconds)}</span>${name}</button>`).join('')}
-      <button class="detail-link" id="see-details">${fromDetails ? '返回详情' : '项目详情'}${icon('open')}</button>
+      <button class="detail-link" id="see-details">${fromDetails ? '返回详情' : p.film ? '剪辑详情' : '项目详情'}${icon('open')}</button>
     </div>`);
   const movie = byId('movie');
   movie.onerror = () => { byId('play-error').hidden = false; };
@@ -215,7 +224,7 @@ function showAbout() {
     <p class="subtitle">${profile.school}</p>
     <p>${profile.intro}</p>
     <h3>开发与制作</h3>
-    ${tags(['Unity','C#','Three.js','JavaScript','Blender','Figma'])}
+    ${tags(['Unity','C#','Three.js','JavaScript','Blender','Figma','剪映'])}
     <h3>代表作品</h3>
     <div class="featured-links">${[1,4,0].map(i => `
       <button data-project="${i}"><span>${projects[i].name}</span>${projects[i].role}${icon('open')}</button>`).join('')}</div>

@@ -4,7 +4,7 @@ const profile = {
   name: '白宇航',
   email: 'lvjinyang678@gmail.com',
   school: '长春光华学院 · 数字媒体技术 · 2028 届本科',
-  intro: '我用 Unity 和 Three.js 开发交互作品，也做三维建模和角色动画。我喜欢把抽象的知识变成能亲手试一试的体验，比如在网页中逐层拆解斗拱，或在虚拟展馆里跟着步骤制作打糕。'
+  intro: '我用 Unity 和 Three.js 开发交互作品，也做三维建模、角色动画和视频剪辑。我喜欢把抽象的知识变成能亲手试一试的体验，比如在网页中逐层拆解斗拱，或在虚拟展馆里跟着步骤制作打糕。'
 };
 
 const projects = [
@@ -73,5 +73,18 @@ const projects = [
     tools: ['Three.js', 'JavaScript', 'GLB'],
     award: '中国大学生计算机设计大赛吉林省赛 · 一等奖',
     chapters: window.gongqueVideo?.chapters || []
+  },
+  {
+    id: 'beyond', name: '跨越命运的彼岸', icon: 'film', film: true,
+    category: '动画电影混剪', platform: '剪映独立剪辑',
+    summary: '从晴空下伸出的手，到黄昏时交错的身影。我用剪映把三部电影剪成了一场跨越时空的重逢。',
+    focus: 53, mobile: 62, light: true,
+    duration: '06:41',
+    subtitle: '新海诚三部曲 · 动画电影混剪',
+    role: '个人独立剪辑',
+    work: '我用剪映独立完成了这支混剪。前半段用雨滴、彗星和烟花衔接不同电影的场景，结尾放慢节奏，把镜头留给擦肩而过后回头的两个人。',
+    detail: '画面选自新海诚执导的《你的名字。》《天气之子》和《铃芽之旅》。',
+    tools: ['剪映', '镜头组接', '音乐卡点'],
+    chapters: [[34,'晴空之上'], [157,'彗星与烟花'], [225,'穿越风暴'], [346,'阶梯重逢']]
   }
 ];
