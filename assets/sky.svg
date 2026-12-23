@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="712" height="526" viewBox="0 0 712 526" fill="#e2edff">
+  <defs>
+    <path id="glint" d="M0-6Q.4-.4 5 0 .4.4 0 6-.4.4-5 0-.4-.4 0-6"/>
+    <pattern id="stars" width="712" height="526" patternUnits="userSpaceOnUse">
+      <path stroke="#bcd7ff" stroke-linecap="round" stroke-width="1.25" opacity=".75" d="M4 406h0M127 8h0M426 13h0M284 176h0M338 450h0M680 323h0M425 252h0M625 459h0M562 90h0M461 184h0M636 288h0M110 411h0M473 125h0M230 347h0M633 17h0M87 354h0M673 147h0M191 87h0M247 278h0M342 206h0M124 137h0M451 489h0M529 332h0M21 55h0M676 470h0M231 32h0M496 360h0M319 504h0M31 136h0M388 303h0M148 484h0M601 401h0M560 259h0M642 240h0M539 10h0M310 122h0M65 236h0M292 423h0M708 188h0M464 408h0M298 293h0M401 83h0M223 219h0M81 162h0M180 270h0M376 27h0M707 357h0M41 350h0M54 491h0M508 218h0M200 384h0M332 62h0M590 316h0M103 304h0M132 274h0M432 349h0M608 186h0M423 396h0M370 129h0M155 459h0M477 73h0M80 496h0M470 216h0M300 359h0M186 156h0M209 418h0M40 174h0M516 40h0M257 293h0"/>
+      <path stroke="#eaf2ff" stroke-width="2.3" stroke-linecap="round" opacity=".78" d="M56 113h0M336 320h0M211 124h0M412 460h0M57 402h0M136 91h0M693 69h0M604 256h0M578 137h0M520 464h0M120 302h0M378 157h0M25 288h0M457 318h0M321 37h0M612 495h0M598 372h0M247 439h0M15 486h0M124 217h0M390 215h0M233 512h0"/>
+      <use href="#glint" x="485" y="166"/>
+      <use href="#glint" transform="translate(50 312) scale(.7)"/>
+      <use href="#glint" transform="translate(311 98) scale(.68)"/>
+      <use href="#glint" transform="translate(646 392) scale(.72)"/>
+      <use href="#glint" transform="translate(383 399) scale(.55)"/>
+    </pattern>
+  </defs>
+  <rect width="712" height="526" fill="url(#stars)"/>
+</svg>

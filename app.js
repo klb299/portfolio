@@ -9,107 +9,198 @@ const panel = byId('panel');
 const art = byId('art');
 const rail = byId('rail');
 const content = byId('content');
+const device = document.querySelector('.console');
+const screenButton = byId('screen');
+const soundButton = byId('sound');
+const key = name => device.querySelector('.key.' + name);
+const fine = matchMedia('(hover: hover) and (pointer: fine)');
 let selected = -1;
+let carried = null;
+let audio;
+
 byId('count').textContent = pad(projects.length);
 rail.style.setProperty('--columns', projects.length);
-
 projects.forEach((p, i) => {
   const cover = new Image();
   cover.src = 'assets/' + p.id + '.webp';
   cover.alt = '';
-  cover.style.setProperty('--focus', p.focus + '%');
-  cover.style.setProperty('--mobile', p.mobile + '%');
+  cover.draggable = false;
+  cover.style.objectPosition = p.focus + '% center';
   art.append(cover);
 
   const tile = document.createElement('button');
-  tile.className = 'tile';
-  tile.setAttribute('aria-label', p.name + (p.url ? '，在线试玩' : p.duration ? '，时长 ' + p.duration : '，演示视频待补充'));
-  tile.setAttribute('aria-controls', 'feature');
-  tile.append(cover.cloneNode());
-  if (p.film) tile.classList.add('film');
-  tile.insertAdjacentHTML('beforeend', `<strong>${p.name}</strong><span class="time">${p.url ? icon("game") + "试玩" : p.duration
-    ? icon('play') + p.duration
-    : icon('clock') + '待补充'}</span>`);
-  tile.addEventListener('click', () => {
-    if (i === selected) {
-      if (p.url) byId('try-game').click();
-      else if (p.duration) playDemo();
-      else showDetails();
-      return;
-    }
+  tile.className = 'tile' + (p.film ? ' film' : '');
+  tile.draggable = fine.matches;
+  tile.title = fine.matches ? '点击选择，或拖到掌机上' : p.name;
+  tile.setAttribute('aria-label', p.name + '，' + (p.url ? '在线试玩' : p.duration || '项目详情'));
+  tile.setAttribute('aria-controls', 'feature screen');
+  tile.innerHTML = `<span class="grip" aria-hidden="true"><b>${pad(i + 1)}</b></span>
+    <span class="sticker"><strong>${p.name}</strong></span>`;
+  tile.querySelector('.sticker').prepend(cover.cloneNode());
+  tile.onclick = () => {
+    if (selected === i) return activate();
     choose(i);
     if (document.querySelector('.hero').getBoundingClientRect().top < -40) {
-      window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+      window.scrollTo({top: 0, behavior: reduce.matches ? 'auto' : 'smooth'});
     }
-  });
+  };
   rail.append(tile);
 });
-byId('count').textContent = pad(projects.length);
 
+// Dragging a cartridge is optional. Click, touch and keyboard all use the same selection.
+rail.addEventListener('dragstart', event => {
+  const tile = event.target.closest('.tile');
+  if (!tile || !fine.matches) return;
+  carried = Array.from(rail.children).indexOf(tile);
+  event.dataTransfer.effectAllowed = 'copy';
+  event.dataTransfer.setData('text/plain', projects[carried].name);
+  device.classList.add('accepting');
+});
+device.addEventListener('dragover', event => {
+  if (carried === null) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'copy';
+});
+device.addEventListener('drop', event => {
+  if (carried === null) return;
+  event.preventDefault();
+  choose(carried);
+});
+rail.addEventListener('dragend', () => {
+  carried = null;
+  device.classList.remove('accepting');
+});
+
+function loadCartridge() {
+  device.querySelector('.insert')?.remove();
+  if (selected < 0 || panel.open) return;
+  const insert = document.createElement('div');
+  insert.className = 'tile insert';
+  insert.ariaHidden = 'true';
+  insert.innerHTML = rail.children[selected].innerHTML;
+  device.prepend(insert);
+  const motion = insert.animate([
+    {transform:'translateY(-46%)', opacity:0},
+    {transform:'translateY(-53%)', opacity:1, offset:.28},
+    {transform:'translateY(12%)', opacity:1}
+  ], {duration:340, easing:'cubic-bezier(.3,.05,.25,1)'});
+  motion.onfinish = () => insert.remove();
+}
+
+// The intro has its own screen, before the first cartridge.
 function choose(index, initial = false) {
-  const len = projects.length;
-  selected = (index + len) % len;
+  const wasHome = selected === -1;
+  selected = index;
   const p = projects[selected];
-  projects.forEach((_, i) => {
-    art.children[i].classList.toggle('current', i === selected);
-    rail.children[i].setAttribute('aria-pressed', String(i === selected));
-  });
-  art.style.setProperty('--shade', p.light ? '.88' : '.5');
-  art.style.setProperty('--middle', p.light ? '.7' : '.25');
-  byId('genre').innerHTML = icon(p.icon) + p.category + '<span class="sep"></span>' + p.platform;
-  byId('title').textContent = p.name;
-  byId('title').classList.toggle('long-title', p.name.length > 5);
-  byId('play').lastChild.textContent = p.film ? '播放混剪' : '播放演示';
-  byId('more').firstChild.textContent = p.film ? '剪辑详情' : '项目详情';
-  const split = p.summary.indexOf('。') + 1;
-  byId('summary').replaceChildren(p.summary.slice(0, split), document.createElement('br'), p.summary.slice(split));
-  byId('play').hidden = !p.duration;
-  const trial = byId('try-game');
-  trial.hidden = !p.url;
-  if (p.url) trial.href = p.url;
-  else trial.removeAttribute('href');
-  const available = Boolean(p.url || p.duration);
-  byId('pending').hidden = available;
-  byId('more').className = 'btn ' + (available ? 'secondary' : 'primary');
-  byId('index').textContent = pad(selected + 1);
-  byId('showcase').style.setProperty('--progress', (selected + 1) * 100 / len + '%');
-  document.title = p.name + ' · ' + profile.name + '的作品集';
+  const home = !p;
+  byId('welcome').hidden = !home;
+  byId('feature').hidden = home;
+  byId('home').hidden = home;
+  byId('prompt').hidden = !home;
+  byId('screen-action').hidden = home;
+  byId('showcase').classList.toggle('playing', !home);
+  Array.from(art.children).forEach((cover, i) => cover.classList.toggle('current', i === selected + 1));
+  Array.from(rail.children).forEach((tile, i) => tile.setAttribute('aria-pressed', String(i === selected)));
 
-  if (!initial) {
-    if (!reduce.matches) byId('feature').animate([{opacity:.3, transform:'translateY(6px)'}, {opacity:1, transform:'none'}], {duration:280});
-    // Keep the selection visible, without changing vertical scroll on small screens.
-    const tile = rail.children[selected];
-    if (rail.scrollWidth > rail.clientWidth) {
-      rail.scrollTo({ left: tile.offsetLeft - rail.children[0].offsetLeft, behavior: reduce.matches ? 'auto' : 'smooth' });
-    }
-    try { history.replaceState(null, '', '#' + p.id); } catch { /* Local file navigation can be restricted. */ }
+  let action = '开始探索';
+  if (p) {
+    byId('index').textContent = pad(selected + 1);
+    byId('genre').textContent = p.category + ' / ' + p.platform;
+    byId('title').textContent = p.name;
+    byId('title').classList.toggle('long-title', p.name.length > 5);
+    byId('credit').hidden = !p.credit;
+    byId('credit').textContent = p.credit || '';
+    byId('summary').textContent = p.summary;
+    byId('play').lastChild.textContent = p.film ? '播放混剪' : '播放演示';
+    byId('more').firstChild.textContent = p.film ? '剪辑详情' : '项目详情';
+    byId('play').hidden = !p.duration;
+    byId('try-game').hidden = !p.url;
+    if (p.url) byId('try-game').href = p.url;
+    else byId('try-game').removeAttribute('href');
+    byId('pending').hidden = !!(p.url || p.duration);
+    action = p.url ? '在线试玩' : p.duration ? byId('play').textContent : '项目详情';
+    byId('screen-action').innerHTML = p.url ? icon('game') + action : p.duration
+      ? icon('play') + p.duration : icon('open') + action;
+  }
+  for (const button of [screenButton, key('a'), key('start'), key('b')]) {
+    const label = button === key('b') ? (home ? '关于我' : '返回首页') : action;
+    const shortcut = button === screenButton ? '' : button.classList[1].toUpperCase();
+    button.title = shortcut ? `${label} (${shortcut})` : label;
+    button.setAttribute('aria-label', button.title);
+  }
+  document.title = p ? `${p.name} · ${profile.name}的作品集` : `${profile.name} · 个人作品集`;
+  alignRail(initial);
+  if (initial) return;
+  try { history.replaceState(null, '', p ? '#' + p.id : location.href.split('#')[0]); }
+  catch { /* Some file viewers disable history updates. */ }
+  beep(wasHome ? [392, 523, 784] : home ? [523, 392] : [440, 659]);
+  if (!reduce.matches) {
+    loadCartridge();
+    const copy = document.querySelector('.copy');
+    copy.getAnimations().forEach(a => a.cancel());
+    copy.animate([{opacity:0, transform:'translateY(10px)'}, {opacity:1, transform:'none'}],
+      {duration:340, easing:'cubic-bezier(.2,.6,.2,1)'});
+    art.getAnimations().forEach(a => a.cancel());
+    art.animate([{clipPath:'inset(49% 0)', filter:'brightness(2.5)'}, {clipPath:'inset(0)', filter:'none'}],
+      {duration:280, delay:home ? 0 : 115, fill:'backwards', easing:'cubic-bezier(.22,.72,.25,1)'});
   }
 }
 
-function readLocation() {
-  const match = projects.findIndex(p => p.id === location.hash.slice(1));
-  choose(Math.max(0, match), true);
-  alignRail();
-}
-function alignRail() {
+function alignRail(initial) {
   if (rail.scrollWidth <= rail.clientWidth) return;
-  rail.scrollLeft = rail.children[selected].offsetLeft - rail.children[0].offsetLeft;
+  const tile = rail.children[selected];
+  const left = tile ? tile.offsetLeft + tile.offsetWidth / 2 - rail.clientWidth / 2 : 0;
+  rail.scrollTo({left, behavior: initial || reduce.matches ? 'auto' : 'smooth'});
 }
+function step(direction) {
+  const base = selected < 0 && direction < 0 ? 0 : selected;
+  choose((base + direction + projects.length) % projects.length);
+  if (rail.contains(document.activeElement)) rail.children[selected].focus({preventScroll:true});
+}
+function activate() {
+  const p = projects[selected];
+  if (!p) return step(1);
+  if (p.url) byId('try-game').click();
+  else if (p.duration) playDemo();
+  else showDetails();
+}
+function back() {
+  if (selected < 0) showAbout();
+  else choose(-1);
+}
+function readLocation() {
+  if (panel.open) panel.close();
+  choose(projects.findIndex(p => p.id === location.hash.slice(1)), true);
+}
+
 readLocation();
-window.addEventListener('load', () => requestAnimationFrame(alignRail), {once:true});
+window.addEventListener('resize', () => alignRail(true));
 window.addEventListener('hashchange', readLocation);
-byId('works').onclick = showIndex;
-byId('prev').onclick = () => choose(selected - 1);
-byId('next').onclick = () => choose(selected + 1);
+document.querySelector('.brand').onclick = e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  choose(-1);
+};
+byId('home').onclick = back;
+byId('works').onclick = key('select').onclick = showIndex;
+byId('prev').onclick = key('left').onclick = key('up').onclick = () => step(-1);
+byId('next').onclick = key('right').onclick = key('down').onclick = () => step(1);
+byId('start').onclick = key('a').onclick = key('start').onclick = screenButton.onclick = activate;
+key('b').onclick = back;
 byId('play').onclick = () => playDemo();
 byId('more').onclick = showDetails;
 byId('about').onclick = showAbout;
 byId('contact').onclick = showContact;
+
 window.addEventListener('keydown', e => {
-  if (panel.open || e.altKey || e.ctrlKey || e.metaKey || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
-  e.preventDefault();
-  choose(selected + (e.key === 'ArrowLeft' ? -1 : 1));
-  if (rail.contains(document.activeElement)) rail.children[selected].focus({preventScroll:true});
+  if (panel.open || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+  const shortcuts = {arrowleft:'left', arrowright:'right', a:'a', b:'b'};
+  const name = shortcuts[e.key.toLowerCase()];
+  if (name) {
+    e.preventDefault();
+    if (!e.repeat || name === 'left' || name === 'right') key(name).click();
+  } else if (e.key === 'Escape' && selected >= 0) back();
+  else if (e.key === 'Enter' && e.target === document.body && !e.repeat) activate();
 });
 
 const hero = document.querySelector('.hero');
@@ -117,13 +208,64 @@ let touch = null;
 hero.addEventListener('touchstart', e => {
   touch = e.touches.length === 1 ? e.touches[0] : null;
 }, {passive:true});
+hero.addEventListener('touchcancel', () => { touch = null; });
 hero.addEventListener('touchend', e => {
   if (!touch) return;
   const dx = e.changedTouches[0].clientX - touch.clientX;
   const dy = e.changedTouches[0].clientY - touch.clientY;
-  if (Math.abs(dx) > Math.max(55, Math.abs(dy) * 1.7)) choose(selected + (dx < 0 ? 1 : -1));
+  if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.7)) step(dx < 0 ? 1 : -1);
   touch = null;
 }, {passive:true});
+
+// Small parallax on real pointers only. Keep the button hit areas on the moving shell.
+function rest() {
+  device.style.removeProperty('--rx');
+  device.style.removeProperty('--ry');
+}
+hero.addEventListener('pointermove', e => {
+  if (reduce.matches || !fine.matches || e.pointerType !== 'mouse') return;
+  const box = hero.getBoundingClientRect();
+  device.style.setProperty('--ry', ((e.clientX - box.left) / box.width - .6) * 6 + 'deg');
+  device.style.setProperty('--rx', (.5 - (e.clientY - box.top) / box.height) * 7 + 'deg');
+});
+hero.addEventListener('pointerleave', rest);
+reduce.addEventListener('change', rest);
+
+// The sound switch is opt-in. Use short local chip tones, without a music stream.
+function beep(notes) {
+  if (!audio || soundButton.getAttribute('aria-pressed') !== 'true') return;
+  notes.forEach((note, i) => {
+    const t = audio.currentTime + i * .066;
+    const wave = audio.createOscillator();
+    const level = audio.createGain();
+    wave.type = 'square';
+    wave.frequency.value = note;
+    level.gain.setValueAtTime(.0001, t);
+    level.gain.exponentialRampToValueAtTime(.032, t + .008);
+    level.gain.exponentialRampToValueAtTime(.0001, t + .108);
+    wave.connect(level).connect(audio.destination);
+    wave.start(t);
+    wave.stop(t + .12);
+  });
+}
+soundButton.onclick = () => {
+  const enabled = soundButton.getAttribute('aria-pressed') !== 'true';
+  if (enabled) {
+    audio ??= new AudioContext();
+    audio.resume();
+  }
+  soundButton.setAttribute('aria-pressed', String(enabled));
+  soundButton.title = enabled ? '关闭按键音效' : '开启按键音效';
+  beep([523, 659, 784, 1046]);
+};
+if (!window.AudioContext) soundButton.hidden = true;
+document.addEventListener('click', e => {
+  if (e.target.closest('.nav-link, .close, #more, .chapter, #copy, .key.select')) beep([660]);
+  const pressed = e.target.closest('.key');
+  if (pressed && !reduce.matches) {
+    pressed.animate([{backgroundColor:'#07082070'}, {backgroundColor:'transparent'}], {duration:200});
+  }
+});
 
 function stopPlayer() {
   const video = panel.querySelector('video');
@@ -134,16 +276,32 @@ function stopPlayer() {
   video.load();
 }
 function openPanel(type, markup) {
+  const opening = !panel.open;
   stopPlayer();
   panel.className = type;
   content.innerHTML = markup;
-  if (!panel.open) panel.showModal();
+  if (opening) panel.showModal();
   panel.scrollTop = 0;
   byId('close').focus({preventScroll:true});
+  if (reduce.matches) return;
+  if (opening && (type.startsWith('cinema') || type === 'details')) {
+    const start = screenButton.getBoundingClientRect();
+    const end = panel.getBoundingClientRect();
+    const x = start.left + start.width / 2 - end.left - end.width / 2;
+    const y = start.top + start.height / 2 - end.top - end.height / 2;
+    const scale = Math.min(start.width / end.width, start.height / end.height);
+    panel.animate([
+      {transform:`translate(${x}px,${y}px) rotate(-7deg) scale(${scale})`, opacity:.12},
+      {transform:'none', opacity:1}
+    ], {duration:380, easing:'cubic-bezier(.18,.76,.2,1)'});
+  } else {
+    content.animate([{opacity:.2, transform:'translateY(6px)'}, {opacity:1, transform:'none'}], {duration:210});
+  }
 }
 byId('close').onclick = () => panel.close();
 panel.addEventListener('click', e => { if (e.target === panel) panel.close(); });
 panel.addEventListener('close', () => {
+  if (panel.open) return;
   stopPlayer();
   content.replaceChildren();
 });
@@ -157,11 +315,16 @@ function showDetails() {
       ${name}
     </button>`).join('');
   openPanel('details', `
-    <h2 id="panel-title">${p.name}</h2>
-    <p class="subtitle">${p.subtitle}</p>
-    ${tags(p.tools)}
+    <header class="project-cover">
+      <img src="assets/${p.id}.webp" alt="" style="object-position:${p.focus}% center">
+      <h2 id="panel-title">${p.name}</h2>
+      <p class="subtitle">${p.subtitle}</p>
+      ${tags(p.tools)}
+    </header>
+    ${p.credit ? `<div class="credit">${p.credit}</div>` : ''}
     ${p.role ? `<h3>我的工作<span>${p.role}</span></h3><p>${p.work}</p>` : ''}
-    <h3>${p.film ? '画面来源' : p.id === 'gongque' ? '模型优化' : '项目介绍'}</h3>
+    ${p.implementation ? `<p class="implementation">${p.implementation}</p>` : ''}
+    <h3>${p.film ? '画面来源' : '项目介绍'}</h3>
     <p>${p.detail}${p.role ? '' : p.work}</p>
     ${p.award ? `<p class="achievement">${icon('cup')}${p.award}</p>` : ''}
     ${chapters ? `<h3>${p.film ? '混剪片段' : '演示片段'}</h3><div class="chapters">${chapters}</div>` : ''}
@@ -185,7 +348,7 @@ function playDemo(start = 0, fromDetails = false) {
   const src = 'media/' + p.id + '.mp4';
   openPanel(p.portrait ? 'cinema portrait' : 'cinema', `
     <h2 id="panel-title">${p.name}<span>${p.film ? '剪映独立剪辑' : '演示视频'}</span></h2>
-    <video id="movie" aria-label="${p.name}${p.film ? '混剪' : '项目演示'}" playsinline controls preload="metadata"></video>
+    <video id="movie" aria-label="${p.name}${p.film ? '混剪' : '项目演示'}" poster="assets/${p.id}.webp" playsinline controls preload="metadata"></video>
     <p id="play-error" role="status" hidden>视频暂时无法播放，可以<a href="${src}" target="_blank" rel="noopener">单独打开视频</a>。</p>
     <div class="jumps">
       ${p.chapters.map(([seconds, name]) => `<button class="jump" data-start="${seconds}"><span>${stamp(seconds)}</span>${name}</button>`).join('')}
@@ -202,17 +365,22 @@ function playDemo(start = 0, fromDetails = false) {
   };
   const buttons = panel.querySelectorAll('.jump');
   buttons.forEach(b => b.onclick = () => seek(+b.dataset.start));
+  const jumps = panel.querySelector('.jumps');
   let activeChapter = -1;
   movie.addEventListener('timeupdate', () => {
     buttons.forEach((b,i) => b.classList.toggle('watching',
       movie.currentTime >= +b.dataset.start &&
       (!buttons[i+1] || movie.currentTime < +buttons[i+1].dataset.start)));
-    if (p.portrait) {
-      const current = Array.from(buttons).findIndex(button => button.classList.contains('watching'));
-      if (current >= 0 && current !== activeChapter) {
-        buttons[current].scrollIntoView({block:'nearest', inline:'nearest'});
-        activeChapter = current;
-      }
+    const current = Array.from(buttons).findIndex(button => button.classList.contains('watching'));
+    if (current >= 0 && current !== activeChapter) {
+      // Keep the playing chapter in view without moving the dialog or the video.
+      const row = jumps.getBoundingClientRect();
+      const item = buttons[current].getBoundingClientRect();
+      if (item.top < row.top) jumps.scrollTop += item.top - row.top;
+      else if (item.bottom > row.top + jumps.clientHeight) jumps.scrollTop += item.bottom - row.top - jumps.clientHeight;
+      if (item.left < row.left) jumps.scrollLeft += item.left - row.left;
+      else if (item.right > row.left + jumps.clientWidth) jumps.scrollLeft += item.right - row.left - jumps.clientWidth;
+      activeChapter = current;
     }
   });
   byId('see-details').onclick = showDetails;
@@ -221,12 +389,12 @@ function playDemo(start = 0, fromDetails = false) {
 
 function showIndex() {
   openPanel('directory', `
-    <h2 id="panel-title">全部项目</h2>
+    <h2 id="panel-title">作品目录</h2>
     <div class="directory-list">${projects.map((p,i) => `
       <button data-project="${i}">
         <img src="assets/${p.id}.webp" alt="" style="object-position:${p.focus}% center">
-        <span><strong>${p.name}</strong><span>${p.subtitle}</span></span>
-        <small>${p.role || p.platform}</small>${icon('open')}
+        <span><strong>${p.name}</strong><span>${p.category}</span></span>
+        <small>${p.url ? '试玩' : p.duration || p.platform}</small>${icon('open')}
       </button>`).join('')}</div>`);
   connectProjectLinks();
 }
@@ -240,7 +408,7 @@ function connectProjectLinks() {
 
 function showAbout() {
   openPanel('bio', `
-    <h2 id="panel-title">${profile.name}</h2>
+    <h2 id="panel-title"><img src="assets/mark.svg" alt="">${profile.name}</h2>
     <p class="subtitle">${profile.school}</p>
     <p>${profile.intro}</p>
     <h3>开发与制作</h3>

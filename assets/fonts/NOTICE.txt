@@ -1,0 +1,14 @@
+Noto Sans SC (display.woff2 and text.woff2)
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name "Source".
+SIL Open Font License 1.1. See noto-OFL.txt.
+Subsets for the portfolio, with weight 900 instantiated for display.woff2.
+
+Yellowtail (brush.woff2)
+Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI).
+Licensed under the Apache License, Version 2.0. See yellowtail-license.txt.
+Modified by subsetting and converting to WOFF2 for this portfolio.
+
+Press Start 2P (pixel.woff2)
+Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net).
+SIL Open Font License 1.1. See pressstart-OFL.txt.
+Compressed in WOFF2 format.
