@@ -108,6 +108,19 @@ const projects = [
     chapters: []
   },
   {
+    id: 'guojing', name: '过境：雨季之后', icon: 'film', shortFilm: true,
+    category: '三维动画短片', platform: 'Blender',
+    summary: '雨停了，废弃的公交车旁，积水映出一道缓缓移动的巨影。顺着倒影抬头望去，它正从楼宇之间经过。',
+    focus: 46, mobile: 45, duration: '00:20',
+    subtitle: '末日废城中的 20 秒长镜头',
+    role: '场景建模与动画渲染',
+    work: '我在 Blender 中搭建了雨后的街区，把镜头放在接近路面的位置，让观众先从积水的倒影里察觉远处的动静。',
+    implementation: '场景建模和细节制作按 4K 渲染目标准备。受设备性能和渲染时间限制，最终成片以 720p（1280 × 720）输出。',
+    detail: '藤蔓爬上车窗，杂草从路面裂隙里长出来。镜头沿着路灯向上仰起，两侧的楼房逐渐退到画面边缘，巨大的身影没入浓雾，街道又恢复了平静。',
+    tools: ['Blender', '场景建模', '镜头动画'],
+    chapters: [[0,'雨后街道'], [6,'循影仰望'], [9,'巨影过境'], [15,'雾中余景']]
+  },
+  {
     id: 'beyond', name: '跨越命运的彼岸', icon: 'film', film: true,
     category: '动画电影混剪', platform: '剪映独立剪辑',
     summary: '从晴空下伸出的手，到黄昏时交错的身影。我用剪映把三部电影剪成了一场跨越时空的重逢。',

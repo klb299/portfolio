@@ -3,6 +3,7 @@
 const byId = (id) => document.getElementById(id);
 const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const pad = (value) => String(value).padStart(2, '0');
+const videoType = p => p.shortFilm ? '短片' : p.film ? '混剪' : '演示';
 const stamp = (seconds) => pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const panel = byId('panel');
@@ -29,7 +30,7 @@ projects.forEach((p, i) => {
   art.append(cover);
 
   const tile = document.createElement('button');
-  tile.className = 'tile' + (p.film ? ' film' : '');
+  tile.className = 'tile' + (p.film || p.shortFilm ? ' film' : '');
   tile.draggable = fine.matches;
   tile.title = fine.matches ? '点击选择，或拖到掌机上' : p.name;
   tile.setAttribute('aria-label', p.name + '，' + (p.url ? '在线试玩' : p.duration || '项目详情'));
@@ -111,7 +112,7 @@ function choose(index, initial = false) {
     byId('credit').hidden = !p.credit;
     byId('credit').textContent = p.credit || '';
     byId('summary').textContent = p.summary;
-    byId('play').lastChild.textContent = p.film ? '播放混剪' : '播放演示';
+    byId('play').lastChild.textContent = '播放' + videoType(p);
     byId('more').firstChild.textContent = p.film ? '剪辑详情' : '项目详情';
     byId('play').hidden = !p.duration;
     byId('try-game').hidden = !p.url;
@@ -327,15 +328,15 @@ function showDetails() {
     <h3>${p.film ? '画面来源' : '项目介绍'}</h3>
     <p>${p.detail}${p.role ? '' : p.work}</p>
     ${p.award ? `<p class="achievement">${icon('cup')}${p.award}</p>` : ''}
-    ${chapters ? `<h3>${p.film ? '混剪片段' : '演示片段'}</h3><div class="chapters">${chapters}</div>` : ''}
+    ${chapters ? `<h3>${videoType(p) + '片段'}</h3><div class="chapters">${chapters}</div>` : ''}
     ${p.url ? `<div class="panel-foot">
       <a class="btn primary" href="${p.url}" target="_blank" rel="noopener">${icon('game')}在线试玩</a>
       <small>无需登录，使用演示数据，进度保存在当前浏览器</small>
     </div>
     <img class="game-preview" src="assets/${p.id}-preview.webp" alt="${p.name}首页，展示任务、签到和徽章">` : `
     <div class="panel-foot">
-      ${p.duration ? `<button class="btn primary" id="full">${icon('play')}${p.film ? '播放完整混剪' : '播放完整演示'}</button>` : '<p>演示视频待补充</p>'}
-      <small>${p.id === 'otter' ? '封面取自游戏开场插画' : p.film ? '封面截自混剪作品' : p.concept ? '项目封面为 AI 生成的概念图' : '项目封面截自演示视频'}</small>
+      ${p.duration ? `<button class="btn primary" id="full">${icon('play')}${'播放完整' + videoType(p)}</button>` : '<p>演示视频待补充</p>'}
+      <small>${p.shortFilm ? '封面取自原始渲染帧' : p.id === 'otter' ? '封面取自游戏开场插画' : p.film ? '封面截自混剪作品' : p.concept ? '项目封面为 AI 生成的概念图' : '项目封面截自演示视频'}</small>
     </div>`}
   `);
   panel.querySelectorAll('.chapter').forEach(b => b.onclick = () => playDemo(+b.dataset.start, true));
@@ -347,8 +348,8 @@ function playDemo(start = 0, fromDetails = false) {
   if (!p.duration) return;
   const src = 'media/' + p.id + '.mp4';
   openPanel(p.portrait ? 'cinema portrait' : 'cinema', `
-    <h2 id="panel-title">${p.name}<span>${p.film ? '剪映独立剪辑' : '演示视频'}</span></h2>
-    <video id="movie" aria-label="${p.name}${p.film ? '混剪' : '项目演示'}" poster="assets/${p.id}.webp" playsinline controls preload="metadata"></video>
+    <h2 id="panel-title">${p.name}<span>${p.shortFilm ? '有声短片 · 720p' : p.film ? '剪映独立剪辑' : '演示视频'}</span></h2>
+    <video id="movie" aria-label="${p.name}${videoType(p)}" poster="assets/${p.id}.webp" playsinline controls preload="metadata"></video>
     <p id="play-error" role="status" hidden>视频暂时无法播放，可以<a href="${src}" target="_blank" rel="noopener">单独打开视频</a>。</p>
     <div class="jumps">
       ${p.chapters.map(([seconds, name]) => `<button class="jump" data-start="${seconds}"><span>${stamp(seconds)}</span>${name}</button>`).join('')}
