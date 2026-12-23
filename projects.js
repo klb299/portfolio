@@ -88,6 +88,18 @@ const projects = [
       [329,'水獭嬉游与衣橱'],[354,'小屋与彩石罐'],[367,'和糯米聊天'],[378,'收藏与设置'],[400,'晚安小獭']]
   },
   {
+    id: 'island', name: '成长岛', icon: 'game',
+    category: '企业员工成长小游戏', platform: 'H5',
+    summary: '答一道微课题，给同事写一张感谢卡。完成每日和每周任务，积累经验，解锁岛上的成长徽章。',
+    focus: 74, mobile: 72, light: true,
+    url: 'https://klb299.github.io/growth-island/',
+    subtitle: '员工学习与协作的游戏化体验',
+    tools: ['HTML5', 'JavaScript', 'CSS', '本地存档'],
+    detail: '从 3 级开始，距离升级还差 40 点经验。答对第一道微课题，就能获得 50 点经验，升到 4 级并解锁「乘风破浪」徽章。',
+    work: '除了答题，还可以写感谢卡、提名 AI 先行者、回顾每周目标。连续签到七天能打开宝箱，在头像菜单里选择「模拟下一天」即可体验。',
+    chapters: []
+  },
+  {
     id: 'beyond', name: '跨越命运的彼岸', icon: 'film', film: true,
     category: '动画电影混剪', platform: '剪映独立剪辑',
     summary: '从晴空下伸出的手，到黄昏时交错的身影。我用剪映把三部电影剪成了一场跨越时空的重逢。',

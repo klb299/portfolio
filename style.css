@@ -380,3 +380,8 @@ dialog.cinema.portrait { width: min(94vw, calc(41svh + 490px)); }
 @media (min-width: 761px) and (max-aspect-ratio: 11/10) {
   .rail { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 }
+.game-preview { display: block; width: 100%; margin-top: 20px; border-radius: 12px; }
+@media (min-width: 761px) {
+  .tile.film { container-type: inline-size; }
+  .tile.film strong { font-size: min(11.5cqw, 21px); white-space: nowrap; }
+}

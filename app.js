@@ -23,16 +23,17 @@ projects.forEach((p, i) => {
 
   const tile = document.createElement('button');
   tile.className = 'tile';
-  tile.setAttribute('aria-label', p.name + (p.duration ? '，时长 ' + p.duration : '，演示视频待补充'));
+  tile.setAttribute('aria-label', p.name + (p.url ? '，在线试玩' : p.duration ? '，时长 ' + p.duration : '，演示视频待补充'));
   tile.setAttribute('aria-controls', 'feature');
   tile.append(cover.cloneNode());
   if (p.film) tile.classList.add('film');
-  tile.insertAdjacentHTML('beforeend', `<strong>${p.name}</strong><span class="time">${p.duration
+  tile.insertAdjacentHTML('beforeend', `<strong>${p.name}</strong><span class="time">${p.url ? icon("game") + "试玩" : p.duration
     ? icon('play') + p.duration
     : icon('clock') + '待补充'}</span>`);
   tile.addEventListener('click', () => {
     if (i === selected) {
-      if (p.duration) playDemo();
+      if (p.url) byId('try-game').click();
+      else if (p.duration) playDemo();
       else showDetails();
       return;
     }
@@ -63,8 +64,13 @@ function choose(index, initial = false) {
   const split = p.summary.indexOf('。') + 1;
   byId('summary').replaceChildren(p.summary.slice(0, split), document.createElement('br'), p.summary.slice(split));
   byId('play').hidden = !p.duration;
-  byId('pending').hidden = !!p.duration;
-  byId('more').className = 'btn ' + (p.duration ? 'secondary' : 'primary');
+  const trial = byId('try-game');
+  trial.hidden = !p.url;
+  if (p.url) trial.href = p.url;
+  else trial.removeAttribute('href');
+  const available = Boolean(p.url || p.duration);
+  byId('pending').hidden = available;
+  byId('more').className = 'btn ' + (available ? 'secondary' : 'primary');
   byId('index').textContent = pad(selected + 1);
   byId('showcase').style.setProperty('--progress', (selected + 1) * 100 / len + '%');
   document.title = p.name + ' · ' + profile.name + '的作品集';
@@ -159,10 +165,16 @@ function showDetails() {
     <p>${p.detail}${p.role ? '' : p.work}</p>
     ${p.award ? `<p class="achievement">${icon('cup')}${p.award}</p>` : ''}
     ${chapters ? `<h3>${p.film ? '混剪片段' : '演示片段'}</h3><div class="chapters">${chapters}</div>` : ''}
+    ${p.url ? `<div class="panel-foot">
+      <a class="btn primary" href="${p.url}" target="_blank" rel="noopener">${icon('game')}在线试玩</a>
+      <small>无需登录，使用演示数据，进度保存在当前浏览器</small>
+    </div>
+    <img class="game-preview" src="assets/${p.id}-preview.webp" alt="${p.name}首页，展示任务、签到和徽章">` : `
     <div class="panel-foot">
       ${p.duration ? `<button class="btn primary" id="full">${icon('play')}${p.film ? '播放完整混剪' : '播放完整演示'}</button>` : '<p>演示视频待补充</p>'}
       <small>${p.id === 'otter' ? '封面取自游戏开场插画' : p.film ? '封面截自混剪作品' : p.concept ? '项目封面为 AI 生成的概念图' : '项目封面截自演示视频'}</small>
-    </div>`);
+    </div>`}
+  `);
   panel.querySelectorAll('.chapter').forEach(b => b.onclick = () => playDemo(+b.dataset.start, true));
   if (p.duration) byId('full').onclick = () => playDemo(0, true);
 }
