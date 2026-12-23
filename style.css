@@ -358,3 +358,25 @@ dialog.contact { width: min(94vw, 480px); }
   .featured-links span { flex-basis: 4.25em; font-size: 14px; }
   .contact-actions { flex-wrap: wrap; }
 }
+
+/* Keep the otters opposite the project text. */
+#art img[src="assets/otter.webp"] { transform: scaleX(-1); }
+dialog.cinema.portrait { width: min(94vw, calc(41svh + 490px)); }
+.portrait #movie { aspect-ratio: 9/16; width: min(100%, 40svh); max-height: none; margin-inline: auto; }
+@media (min-width: 761px) {
+  .portrait #content { display: grid; grid-template-columns: 40svh 1fr; gap: 0 24px; }
+  .portrait #panel-title { grid-column: 1/-1; }
+  .portrait .jumps {
+    display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); margin: 0;
+    max-height: 71svh; overflow: auto; align-self: center;
+  }
+  .portrait .jump { padding: 10px 8px; font-size: 13px; }
+  .portrait #play-error { grid-column: 1/-1; grid-row: 3; }
+}
+@media (max-width: 760px) {
+  .portrait .jumps { display: flex; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+  .portrait .jumps button { flex: none; padding-inline: 10px; }
+}
+@media (min-width: 761px) and (max-aspect-ratio: 11/10) {
+  .rail { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+}

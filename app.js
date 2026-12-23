@@ -161,7 +161,7 @@ function showDetails() {
     ${chapters ? `<h3>${p.film ? '混剪片段' : '演示片段'}</h3><div class="chapters">${chapters}</div>` : ''}
     <div class="panel-foot">
       ${p.duration ? `<button class="btn primary" id="full">${icon('play')}${p.film ? '播放完整混剪' : '播放完整演示'}</button>` : '<p>演示视频待补充</p>'}
-      <small>${p.film ? '封面截自混剪作品' : p.concept ? '项目封面为 AI 生成的概念图' : '项目封面截自演示视频'}</small>
+      <small>${p.id === 'otter' ? '封面取自游戏开场插画' : p.film ? '封面截自混剪作品' : p.concept ? '项目封面为 AI 生成的概念图' : '项目封面截自演示视频'}</small>
     </div>`);
   panel.querySelectorAll('.chapter').forEach(b => b.onclick = () => playDemo(+b.dataset.start, true));
   if (p.duration) byId('full').onclick = () => playDemo(0, true);
@@ -171,7 +171,7 @@ function playDemo(start = 0, fromDetails = false) {
   const p = projects[selected];
   if (!p.duration) return;
   const src = 'media/' + p.id + '.mp4';
-  openPanel('cinema', `
+  openPanel(p.portrait ? 'cinema portrait' : 'cinema', `
     <h2 id="panel-title">${p.name}<span>${p.film ? '剪映独立剪辑' : '演示视频'}</span></h2>
     <video id="movie" aria-label="${p.name}${p.film ? '混剪' : '项目演示'}" playsinline controls preload="metadata"></video>
     <p id="play-error" role="status" hidden>视频暂时无法播放，可以<a href="${src}" target="_blank" rel="noopener">单独打开视频</a>。</p>
@@ -190,10 +190,18 @@ function playDemo(start = 0, fromDetails = false) {
   };
   const buttons = panel.querySelectorAll('.jump');
   buttons.forEach(b => b.onclick = () => seek(+b.dataset.start));
+  let activeChapter = -1;
   movie.addEventListener('timeupdate', () => {
     buttons.forEach((b,i) => b.classList.toggle('watching',
       movie.currentTime >= +b.dataset.start &&
       (!buttons[i+1] || movie.currentTime < +buttons[i+1].dataset.start)));
+    if (p.portrait) {
+      const current = Array.from(buttons).findIndex(button => button.classList.contains('watching'));
+      if (current >= 0 && current !== activeChapter) {
+        buttons[current].scrollIntoView({block:'nearest', inline:'nearest'});
+        activeChapter = current;
+      }
+    }
   });
   byId('see-details').onclick = showDetails;
   seek(start);
