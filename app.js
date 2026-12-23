@@ -19,6 +19,57 @@ let selected = -1;
 let carried = null;
 let audio;
 
+const tip = document.createElement('aside');
+tip.className = 'stack-tip';
+tip.id = 'stack-tip';
+tip.setAttribute('role', 'tooltip');
+let tipTarget;
+
+function hideStack() {
+  tipTarget?.removeAttribute('aria-describedby');
+  tipTarget = null;
+  tip.remove();
+}
+
+function positionStack() {
+  if (!tipTarget) return;
+  const box = tipTarget.getBoundingClientRect();
+  const center = box.left + box.width / 2;
+  const left = Math.max(10, Math.min(center - tip.offsetWidth / 2, document.documentElement.clientWidth - tip.offsetWidth - 10));
+  const above = box.top - tip.offsetHeight - 17;
+  const below = box.bottom + 14;
+  const flip = above < 8 && below + tip.offsetHeight <= innerHeight;
+  tip.classList.toggle('below', flip);
+  tip.style.left = left + 'px';
+  tip.style.top = Math.max(8, flip ? below : above) + 'px';
+  tip.style.setProperty('--arrow', (center - left) + 'px');
+}
+
+function bindStack(button, project) {
+  function showStack() {
+    if (carried !== null || tipTarget === button) return;
+    hideStack();
+    tipTarget = button;
+    const label = project.film || project.shortFilm ? '制作工具与技法' : '技术栈';
+    tip.innerHTML = `<header><strong>${project.name}</strong><span>${label}</span></header>
+      ${tags(project.tools)}<p>${project.usage}</p>`;
+    (button.closest('dialog') || document.body).append(tip);
+    button.setAttribute('aria-describedby', tip.id);
+    positionStack();
+  }
+  const dismiss = () => { if (tipTarget === button) hideStack(); };
+  button.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showStack(); });
+  button.addEventListener('pointerleave', dismiss);
+  button.addEventListener('focus', () => { if (button.matches(':focus-visible')) showStack(); });
+  button.addEventListener('blur', dismiss);
+  button.addEventListener('click', dismiss);
+}
+window.addEventListener('resize', positionStack);
+window.addEventListener('scroll', () => {
+  if (tipTarget?.matches(':hover, :focus-visible')) positionStack();
+  else if (tipTarget) hideStack();
+}, true);
+
 byId('count').textContent = pad(projects.length);
 rail.style.setProperty('--columns', projects.length);
 projects.forEach((p, i) => {
@@ -32,7 +83,7 @@ projects.forEach((p, i) => {
   const tile = document.createElement('button');
   tile.className = 'tile' + (p.film || p.shortFilm ? ' film' : '');
   tile.draggable = fine.matches;
-  tile.title = fine.matches ? '点击选择，或拖到掌机上' : p.name;
+  bindStack(tile, p);
   tile.setAttribute('aria-label', p.name + '，' + (p.url ? '在线试玩' : p.duration || '项目详情'));
   tile.setAttribute('aria-controls', 'feature screen');
   tile.innerHTML = `<span class="grip" aria-hidden="true"><b>${pad(i + 1)}</b></span>
@@ -52,6 +103,7 @@ projects.forEach((p, i) => {
 rail.addEventListener('dragstart', event => {
   const tile = event.target.closest('.tile');
   if (!tile || !fine.matches) return;
+  hideStack();
   carried = Array.from(rail.children).indexOf(tile);
   event.dataTransfer.effectAllowed = 'copy';
   event.dataTransfer.setData('text/plain', projects[carried].name);
@@ -194,6 +246,11 @@ byId('about').onclick = showAbout;
 byId('contact').onclick = showContact;
 
 window.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && tipTarget) {
+    e.preventDefault();
+    hideStack();
+    return;
+  }
   if (panel.open || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
   const shortcuts = {arrowleft:'left', arrowright:'right', a:'a', b:'b'};
   const name = shortcuts[e.key.toLowerCase()];
@@ -277,6 +334,7 @@ function stopPlayer() {
   video.load();
 }
 function openPanel(type, markup) {
+  hideStack();
   const opening = !panel.open;
   stopPlayer();
   panel.className = type;
@@ -303,6 +361,7 @@ byId('close').onclick = () => panel.close();
 panel.addEventListener('click', e => { if (e.target === panel) panel.close(); });
 panel.addEventListener('close', () => {
   if (panel.open) return;
+  if (panel.contains(tipTarget)) hideStack();
   stopPlayer();
   content.replaceChildren();
 });
@@ -401,9 +460,13 @@ function showIndex() {
 }
 
 function connectProjectLinks() {
-  panel.querySelectorAll('[data-project]').forEach(b => b.onclick = () => {
-    choose(+b.dataset.project);
-    showDetails();
+  panel.querySelectorAll('[data-project]').forEach(b => {
+    const index = +b.dataset.project;
+    bindStack(b, projects[index]);
+    b.onclick = () => {
+      choose(index);
+      showDetails();
+    };
   });
 }
 
