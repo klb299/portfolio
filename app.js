@@ -183,7 +183,7 @@ function choose(index, initial = false) {
   }
   document.title = p ? `${p.name} · ${profile.name}的作品集` : `${profile.name} · 个人作品集`;
   const mangaLink = byId('to-manga');
-  if (mangaLink) mangaLink.href = p ? 'manga.html#' + p.id : 'manga.html';
+  if (mangaLink) mangaLink.href = p ? 'index.html#' + p.id : 'index.html';
   alignRail(initial);
   if (initial) return;
   try { history.replaceState(null, '', p ? '#' + p.id : location.href.split('#')[0]); }

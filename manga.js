@@ -118,8 +118,8 @@
 
   function syncClassicSwitchHref(projectId = '') {
     const hash = projectId ? '#' + projectId : '';
-    byId('to-classic').href = 'index.html' + hash;
-    byId('footer-to-classic').href = 'index.html' + hash;
+    byId('to-classic').href = 'classic.html' + hash;
+    byId('footer-to-classic').href = 'classic.html' + hash;
   }
 
   function renderSpotlight(idx) {
