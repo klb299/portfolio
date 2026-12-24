@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0D10">
+  <title>白宇航 · 作品集 // 潮流漫画版</title>
+  <meta name="description" content="白宇航的个人作品集（波普朋克漫画版），收录 Unity 游戏、微信小游戏、Three.js 古建交互、AIoT 仿真、Blender 三维短片与剪辑作品。">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="manga.css?v=1">
+  <script defer src="gongque.js"></script>
+  <script defer src="projects.js?v=15"></script>
+  <script defer src="manga.js?v=1"></script>
+</head>
+<body>
+  <!-- Inline crisp geometric SVG icon sprites -->
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="m-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3.5 20.5 12 5 20.5Z"/></symbol>
+    <symbol id="m-game" viewBox="0 0 24 24"><path d="M7.5 6h9c2.5 0 4 1.6 4.7 5.5l.8 4.4c.4 2.4-1.6 3.4-3.4 1.6L16.4 15H7.6l-2.2 2.5C3.6 19.3 1.6 18.3 2 15.9l.8-4.4C3.5 7.6 5 6 7.5 6Z"/><path d="M6.5 10.8h4m-2-2v4m7.5-1h.2m2.2-1.8h.2"/></symbol>
+    <symbol id="m-open" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></symbol>
+    <symbol id="m-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6.5-6.5L20 12l-6.5 6.5"/></symbol>
+    <symbol id="m-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+    <symbol id="m-cup" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0V3Zm0 2H2.5c0 4.5 1.7 6.5 3.8 6.8M18 5h3.5c0 4.5-1.7 6.5-3.8 6.8M12 15v5M7.5 20h9"/></symbol>
+    <symbol id="m-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15"/><path d="m3 5.5 9 7.2 9-7.2"/></symbol>
+    <symbol id="m-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12.5" height="12.5"/><path d="M15.5 5.5V3H3v12.5h2.5"/></symbol>
+    <symbol id="m-switch" viewBox="0 0 24 24"><path d="M4 9h14l-4-4M20 15H6l4 4"/></symbol>
+    <symbol id="m-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="m-sound" viewBox="0 0 24 24"><path d="M4 9.5h4.5L14 5v14l-5.5-4.5H4Z"/><path d="M17.5 8.5a5 5 0 0 1 0 7M20 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  </svg>
+
+  <!-- Brief Manga Speedline Impact Flash on random episode / feature actions -->
+  <div class="impact-flash" id="impact-flash" aria-hidden="true"></div>
+
+  <!-- Top Sticky Punk-Manga Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand-tag" href="#top" aria-label="白宇航作品集漫画版顶部">
+        <span class="brand-badge">NO.01</span>
+        <span class="brand-name">白宇航 <small>YUHANG</small></span>
+      </a>
+
+      <nav class="mast-nav" aria-label="主导航">
+        <a class="mast-link" href="#works">分镜作品<span class="mini-count" id="nav-count">10</span></a>
+        <a class="mast-link" href="#about">作者档案</a>
+        <a class="mast-link" href="#contact">联络频道</a>
+        <button class="sfx-btn" id="sfx-toggle" type="button" aria-pressed="false" title="开启漫画拟声按键音效">
+          <svg aria-hidden="true"><use href="#m-sound"/></svg>
+          <span>SFX</span>
+        </button>
+        <a class="switch-classic" id="to-classic" href="index.html" title="切换回原版掌机作品集">
+          <svg aria-hidden="true"><use href="#m-switch"/></svg>
+          <span>掌机原版</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="manga-page">
+    <!-- Outer Manga Crop Marks (トンボ) -->
+    <div class="crop-marks" aria-hidden="true">
+      <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+    </div>
+
+    <!-- SECTION 1: SHONEN ZINE COVER DOUBLE-SPREAD HERO -->
+    <section class="hero-spread" aria-label="作者封面与精选推荐">
+      <div class="hero-left">
+        <div class="issue-strip">
+          <span class="tag-black">ISSUE 2028 // DIGITAL MEDIA</span>
+          <span class="tag-red">PUNK MANGA EDITION</span>
+        </div>
+
+        <h1 class="hero-title" aria-label="白宇航 个人作品集">
+          <span class="char c-white">白</span><span class="char c-red">宇</span><span class="char c-yellow">航</span>
+          <span class="seal-stamp" aria-hidden="true">作品集</span>
+          <span class="brush-sub" lang="en">Portfolio!!</span>
+        </h1>
+
+        <div class="role-bar">
+          <span>游戏开发</span>
+          <i>//</i>
+          <span>三维交互</span>
+          <i>//</i>
+          <span>影像创作</span>
+        </div>
+
+        <div class="speech-box">
+          <p id="hero-intro"></p>
+        </div>
+
+        <div class="hero-cta">
+          <a class="comic-btn btn-red" href="#works">
+            <span>翻阅全部作品</span>
+            <svg aria-hidden="true"><use href="#m-arrow"/></svg>
+          </a>
+          <button class="comic-btn btn-yellow" id="hero-random" type="button">
+            <svg aria-hidden="true"><use href="#m-dice"/></svg>
+            <span>随机抽一话!!</span>
+          </button>
+          <a class="comic-btn btn-white" href="#contact">
+            <svg aria-hidden="true"><use href="#m-mail"/></svg>
+            <span>联系我</span>
+          </a>
+        </div>
+
+        <dl class="hero-stats" aria-label="作品概览数据">
+          <div>
+            <dt>收录作品</dt>
+            <dd id="stat-total">10</dd>
+          </div>
+          <div>
+            <dt>省级 / 国奖</dt>
+            <dd id="stat-awards">03</dd>
+          </div>
+          <div>
+            <dt>在线可试玩</dt>
+            <dd id="stat-playable">02</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Right Column: Interactive Tilted Comic Feature Panel -->
+      <div class="hero-right">
+        <article class="spotlight-panel" id="spotlight" aria-live="polite">
+          <div class="spot-ribbon">
+            <span class="spot-tag" id="spot-ep">CH.06</span>
+            <span class="spot-badge" id="spot-badge">PICK UP!!</span>
+            <div class="spot-pager">
+              <button type="button" id="spot-prev" aria-label="上一部精选">◀</button>
+              <button type="button" id="spot-next" aria-label="下一部精选">▶</button>
+            </div>
+          </div>
+
+          <button type="button" class="spot-media" id="spot-media-btn" aria-label="查看当前精选作品">
+            <img id="spot-img" src="" alt="" fetchpriority="high">
+            <span class="spot-onomatopoeia" id="spot-sfx" aria-hidden="true">PLAY!!</span>
+          </button>
+
+          <div class="spot-body">
+            <div class="spot-meta" id="spot-meta"></div>
+            <h2 class="spot-title" id="spot-title"></h2>
+            <p class="spot-summary" id="spot-summary"></p>
+            <div class="spot-tools" id="spot-tools"></div>
+            <div class="spot-actions">
+              <a class="comic-btn btn-red sm" id="spot-try" target="_blank" rel="noopener" hidden>
+                <svg aria-hidden="true"><use href="#m-game"/></svg>
+                <span>在线试玩!!</span>
+              </a>
+              <button class="comic-btn btn-red sm" id="spot-play" type="button" hidden>
+                <svg aria-hidden="true"><use href="#m-play"/></svg>
+                <span>播放演示</span>
+              </button>
+              <button class="comic-btn btn-black sm" id="spot-detail" type="button">
+                <span>翻看详情</span>
+                <svg aria-hidden="true"><use href="#m-open"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DIAGONAL SKEWED TICKER MARQUEE -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>★ UNITY / C#</span>
+        <span>★ THREE.JS WEBGL</span>
+        <span>★ CANVAS 2D 小游戏</span>
+        <span>★ BLENDER 三维建模</span>
+        <span>★ VUE 3 + PINIA</span>
+        <span>★ 独立游戏策划</span>
+        <span>★ 剪映影视剪辑</span>
+        <span>★ AIoT 虚实仿真</span>
+        <span>★ UNITY / C#</span>
+        <span>★ THREE.JS WEBGL</span>
+        <span>★ CANVAS 2D 小游戏</span>
+        <span>★ BLENDER 三维建模</span>
+        <span>★ VUE 3 + PINIA</span>
+        <span>★ 独立游戏策划</span>
+        <span>★ 剪映影视剪辑</span>
+        <span>★ AIoT 虚实仿真</span>
+      </div>
+    </div>
+
+    <!-- SECTION 2: ASYMMETRIC MANGA STORYBOARD WORK WALL -->
+    <section class="works-section" id="works" aria-labelledby="works-heading">
+      <div class="section-head">
+        <div class="section-title-lockup">
+          <span class="sec-num">01</span>
+          <div>
+            <p class="sec-kicker">STORYBOARD ARCHIVE // 全部收录</p>
+            <h2 id="works-heading">分镜作品墙</h2>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="按作品类型筛选">
+          <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">全部 <b id="cnt-all">10</b></button>
+          <button class="filter-btn" type="button" data-filter="game" role="tab" aria-selected="false">游戏 / 试玩 <b id="cnt-game">4</b></button>
+          <button class="filter-btn" type="button" data-filter="interactive" role="tab" aria-selected="false">三维 / 交互 <b id="cnt-interactive">4</b></button>
+          <button class="filter-btn" type="button" data-filter="film" role="tab" aria-selected="false">动画 / 剪辑 <b id="cnt-film">2</b></button>
+        </div>
+      </div>
+
+      <div class="active-tech-banner" id="tech-banner" hidden>
+        <span>当前技术标签筛选：<strong id="tech-banner-name"></strong></span>
+        <button type="button" id="tech-clear">清除标签 ✕</button>
+      </div>
+
+      <div class="manga-grid" id="manga-grid"></div>
+    </section>
+
+    <!-- SECTION 3: SHONEN CHARACTER DOSSIER (ABOUT & SKILL MATRIX) -->
+    <section class="dossier-section" id="about" aria-labelledby="about-heading">
+      <div class="section-head">
+        <div class="section-title-lockup">
+          <span class="sec-num">02</span>
+          <div>
+            <p class="sec-kicker">CREATOR DATA SHEET // 角色档案</p>
+            <h2 id="about-heading">关于白宇航</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="dossier-grid">
+        <div class="dossier-card dark-card">
+          <div class="dossier-top">
+            <img src="assets/mark.svg" alt="" width="48" height="36">
+            <div>
+              <h3 id="about-name">白宇航</h3>
+              <p class="school-line" id="about-school"></p>
+            </div>
+            <span class="rank-badge">LV.2028</span>
+          </div>
+          <p class="dossier-bio" id="about-bio"></p>
+
+          <div class="awards-block">
+            <h4><svg aria-hidden="true"><use href="#m-cup"/></svg> 竞赛荣誉 // AWARDS</h4>
+            <ul class="awards-list" id="awards-list"></ul>
+          </div>
+        </div>
+
+        <div class="dossier-card light-card">
+          <h3 class="matrix-title">能力面板 <span>// CLICK TECH TO FILTER WORKS</span></h3>
+          <div class="skill-bars">
+            <div class="skill-row">
+              <div class="skill-label"><strong>游戏开发与机制策划</strong><span>Unity · C# · Canvas 2D</span></div>
+              <div class="gauge"><span style="width:94%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-label"><strong>三维交互与模型优化</strong><span>Three.js · Blender · GLB</span></div>
+              <div class="gauge red"><span style="width:90%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-label"><strong>Web 前端与跨端原型</strong><span>JavaScript · Vue 3 · HTML5</span></div>
+              <div class="gauge"><span style="width:88%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-label"><strong>镜头叙事与影像剪辑</strong><span>Blender 渲染 · 剪映 · 卡点组接</span></div>
+              <div class="gauge red"><span style="width:84%"></span></div>
+            </div>
+          </div>
+
+          <div class="tech-cloud" id="tech-cloud" aria-label="按技术栈筛选作品"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BRUTALIST CONTACT SPREAD -->
+    <section class="contact-spread" id="contact" aria-labelledby="contact-heading">
+      <div class="contact-inner">
+        <div class="contact-left">
+          <span class="contact-kicker">TRANSMISSION OPEN // 随时欢迎交流</span>
+          <h2 id="contact-heading">联系白宇航!!</h2>
+          <p>欢迎游戏开发、三维交互、前端原型、策划或视觉设计方向的实习与合作交流。</p>
+        </div>
+        <div class="contact-right">
+          <a class="email-plate" id="contact-email" href="mailto:lvjinyang678@gmail.com">lvjinyang678@gmail.com</a>
+          <div class="contact-btns">
+            <a class="comic-btn btn-yellow" id="contact-mailto" href="mailto:lvjinyang678@gmail.com">
+              <svg aria-hidden="true"><use href="#m-mail"/></svg>
+              <span>直接发邮件</span>
+            </a>
+            <button class="comic-btn btn-white" id="contact-copy" type="button" aria-live="polite">
+              <svg aria-hidden="true"><use href="#m-copy"/></svg>
+              <span>复制邮箱</span>
+            </button>
+            <a class="comic-btn btn-red" id="footer-to-classic" href="index.html">
+              <svg aria-hidden="true"><use href="#m-switch"/></svg>
+              <span>切回掌机原版</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="manga-footer">
+    <span>© 白宇航 PORTFOLIO // PUNK MANGA EDITION</span>
+    <span><a href="index.html">← 切换到原版掌机模式</a></span>
+  </footer>
+
+  <!-- Native Modal Dialog with closedby="any" + JS fallback -->
+  <dialog id="manga-modal" class="manga-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <button type="button" class="modal-close" id="modal-close" aria-label="关闭弹窗">
+        <svg aria-hidden="true"><use href="#m-close"/></svg>
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </dialog>
+</body>
+</html>

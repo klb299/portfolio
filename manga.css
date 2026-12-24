@@ -1,0 +1,1207 @@
+/* ==========================================================================
+   白宇航作品集 · 波普朋克漫画版 (Punk Manga / Persona 5 / Neo-Brutalism)
+   Strict 4-Ink Print Palette: Paper White #F5F2E8 / Sumi Black #0D0D10 /
+                               Shock Crimson #FF2438 / Volt Yellow #FFE600
+   ========================================================================== */
+
+@font-face {
+  font-family: Display;
+  src: url("assets/fonts/display.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Portfolio Sans";
+  src: url("assets/fonts/text.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+2010-2027, U+3000-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: Brush;
+  src: url("assets/fonts/brush.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Pixel;
+  src: url("assets/fonts/pixel.woff2") format("woff2");
+  font-display: swap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+:root {
+  color-scheme: light;
+  --paper: #F5F2E8;
+  --paper-alt: #EAE4D3;
+  --ink: #0D0D10;
+  --ink-soft: #26262D;
+  --red: #FF2438;
+  --red-dark: #C81224;
+  --yellow: #FFE600;
+  --border: 3px solid var(--ink);
+  --border-thick: 4px solid var(--ink);
+  --shadow-ink: 6px 6px 0 var(--ink);
+  --shadow-red: 7px 7px 0 var(--red);
+  --shadow-yellow: 7px 7px 0 var(--yellow);
+  --font-display: Display, "PingFang SC", "Microsoft YaHei", "Arial Black", sans-serif;
+  --font-sans: "Portfolio Sans", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+  --font-mono: "Bahnschrift", "DIN Alternate", "Impact", "Arial Black", monospace;
+  --max-w: min(94vw, 1340px);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  /* Subtle manga paper halftone dot edge texture */
+  background-image:
+    radial-gradient(rgba(13, 13, 16, 0.085) 1.3px, transparent 1.3px),
+    linear-gradient(90deg, rgba(13, 13, 16, 0.025) 1px, transparent 1px);
+  background-size: 16px 16px, 96px 96px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p, dl, dd, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+[hidden], .sprites { display: none !important; }
+svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: square; stroke-linejoin: miter; flex: none; }
+::selection { background: var(--red); color: var(--yellow); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+/* Brief Manga Radial Speedline Flash Overlay */
+.impact-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(13, 13, 16, 0.9) 0deg 3deg, transparent 3deg 12deg),
+    rgba(255, 230, 0, 0.35);
+}
+.impact-flash.bang {
+  animation: mangaBang 0.28s steps(3, end) forwards;
+}
+@keyframes mangaBang {
+  0% { opacity: 0.95; transform: scale(1.06); }
+  45% { opacity: 0.72; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.03); }
+}
+
+/* ==================== STICKY PUNK-MANGA MASTHEAD ==================== */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 4px solid var(--red);
+}
+.masthead-inner {
+  width: var(--max-w);
+  margin-inline: auto;
+  min-height: 64px;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.brand-badge {
+  background: var(--yellow);
+  color: var(--ink);
+  font: 900 12px/1 var(--font-mono);
+  padding: 5px 8px;
+  transform: skewX(-12deg);
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+.brand-name {
+  font: 900 clamp(18px, 1.8vw, 24px)/1 var(--font-display);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.brand-name small {
+  font: 900 12px/1 var(--font-mono);
+  color: var(--red);
+  margin-left: 4px;
+  letter-spacing: 0.12em;
+}
+
+.mast-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 18px);
+  flex-wrap: wrap;
+}
+.mast-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 800 14px/1 var(--font-sans);
+  padding: 8px 10px;
+  transition: color 0.15s, background-color 0.15s, transform 0.15s;
+}
+.mast-link:hover {
+  color: var(--yellow);
+  transform: translateY(-2px);
+}
+.mini-count {
+  background: var(--red);
+  color: var(--paper);
+  font: 900 11px/1 var(--font-mono);
+  padding: 2px 5px;
+}
+
+.sfx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border: 2px solid var(--paper);
+  font: 900 12px/1 var(--font-mono);
+  color: var(--paper);
+  transition: background-color 0.15s, color 0.15s;
+}
+.sfx-btn[aria-pressed="true"] {
+  background: var(--yellow);
+  color: var(--ink);
+  border-color: var(--yellow);
+}
+
+.switch-classic {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2.5px solid var(--paper);
+  box-shadow: 4px 4px 0 var(--red);
+  font: 900 13px/1 var(--font-display);
+  transform: skewX(-10deg);
+  transition: transform 0.14s, box-shadow 0.14s, background-color 0.14s;
+}
+.switch-classic > * { transform: skewX(10deg); }
+.switch-classic:hover {
+  background: var(--paper);
+  transform: skewX(-10deg) translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--red);
+}
+
+/* ==================== MAIN MANGA PAGE FRAME ==================== */
+.manga-page {
+  position: relative;
+  width: var(--max-w);
+  margin: 22px auto 64px;
+  padding: clamp(20px, 3vw, 40px);
+  background: var(--paper);
+  border: var(--border-thick);
+  box-shadow: 12px 12px 0 var(--ink);
+}
+
+/* Authentic Japanese print crop marks (トンボ) */
+.crop-marks i {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+.crop-marks .tl { top: -14px; left: -14px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.crop-marks .tr { top: -14px; right: -14px; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.crop-marks .bl { bottom: -14px; left: -14px; border-right: 2px solid var(--ink); border-top: 2px solid var(--ink); }
+.crop-marks .br { bottom: -14px; right: -14px; border-left: 2px solid var(--ink); border-top: 2px solid var(--ink); }
+
+/* ==================== SHARED CHUNKY COMIC BUTTONS ==================== */
+.comic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 3px solid var(--ink);
+  font: 900 15px/1 var(--font-display);
+  letter-spacing: 0.03em;
+  box-shadow: 5px 5px 0 var(--ink);
+  transform: skewX(-6deg);
+  transition: transform 0.14s, box-shadow 0.14s, background-color 0.14s, color 0.14s;
+}
+.comic-btn > * { transform: skewX(6deg); }
+.comic-btn:hover {
+  transform: skewX(-6deg) translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.comic-btn:active {
+  transform: skewX(-6deg) translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.comic-btn.sm { padding: 9px 14px; font-size: 13px; box-shadow: 4px 4px 0 var(--ink); }
+.btn-red { background: var(--red); color: var(--paper); }
+.btn-yellow { background: var(--yellow); color: var(--ink); }
+.btn-white { background: var(--paper); color: var(--ink); }
+.btn-black { background: var(--ink); color: var(--yellow); }
+
+/* ==================== SECTION 1: HERO DOUBLE-SPREAD ==================== */
+.hero-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.96fr);
+  gap: clamp(26px, 4vw, 52px);
+  align-items: center;
+  padding-bottom: clamp(28px, 4vw, 44px);
+}
+
+.issue-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.tag-black, .tag-red {
+  font: 900 12px/1 var(--font-mono);
+  letter-spacing: 0.09em;
+  padding: 6px 10px;
+  border: 2.5px solid var(--ink);
+  transform: skewX(-10deg);
+}
+.tag-black { background: var(--ink); color: var(--yellow); }
+.tag-red { background: var(--red); color: var(--paper); }
+
+.hero-title {
+  position: relative;
+  display: inline-block;
+  font: 900 clamp(3.3rem, 6.4vw, 6.2rem)/1 var(--font-display);
+  letter-spacing: -0.02em;
+  margin: 4px 0 26px;
+  padding: 12px 20px 14px;
+  background: var(--ink);
+  box-shadow: 10px 10px 0 var(--red);
+  transform: rotate(-2.2deg);
+}
+.hero-title .char {
+  display: inline-block;
+  text-shadow: 4px 4px 0 #000;
+}
+.hero-title .c-white { color: var(--paper); transform: rotate(-2deg); }
+.hero-title .c-red { color: var(--red); transform: translateY(-4px) rotate(3deg); }
+.hero-title .c-yellow { color: var(--yellow); transform: translateY(2px) rotate(-2deg); }
+
+.seal-stamp {
+  position: absolute;
+  top: -16px;
+  right: -20px;
+  background: var(--red);
+  color: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--yellow);
+  font: 900 15px/1 var(--font-display);
+  padding: 6px 10px;
+  transform: rotate(9deg);
+}
+.brush-sub {
+  position: absolute;
+  right: 10px;
+  bottom: -24px;
+  font: 400 clamp(1.4rem, 2.5vw, 2.2rem)/1 Brush, cursive;
+  color: var(--ink);
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  padding: 2px 12px;
+  transform: rotate(-3deg);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.role-bar {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 9px 18px;
+  font: 900 clamp(13px, 1.2vw, 16px)/1 var(--font-display);
+  letter-spacing: 0.08em;
+  margin-top: 6px;
+  margin-bottom: 18px;
+  transform: skewX(-8deg);
+}
+.role-bar i { font-style: normal; color: var(--yellow); }
+
+/* Manga Speech Bubble Manifesto */
+.speech-box {
+  position: relative;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 16px 20px;
+  font-size: clamp(14px, 1.15vw, 16px);
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 22px;
+}
+.speech-box::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 28px;
+  width: 18px;
+  height: 18px;
+  background: var(--paper);
+  border-top: 3px solid var(--ink);
+  border-left: 3px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.hero-stats > div {
+  background: var(--paper-alt);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 10px 12px;
+}
+.hero-stats dt {
+  font: 800 12px/1.2 var(--font-sans);
+  color: var(--ink-soft);
+}
+.hero-stats dd {
+  font: 900 clamp(26px, 2.8vw, 36px)/1.1 var(--font-mono);
+  color: var(--ink);
+  margin-top: 4px;
+}
+.hero-stats > div:nth-child(2) dd { color: var(--red); }
+
+/* Right Column: Interactive Spotlight Comic Panel */
+.spotlight-panel {
+  position: relative;
+  background: var(--paper);
+  border: var(--border-thick);
+  box-shadow: 10px 10px 0 var(--red);
+  transform: rotate(1.1deg);
+  transition: transform 0.2s;
+}
+.spotlight-panel:hover { transform: rotate(0deg); }
+
+.spot-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 12px;
+  border-bottom: 3px solid var(--ink);
+}
+.spot-tag {
+  font: 900 15px/1 var(--font-mono);
+  color: var(--yellow);
+  letter-spacing: 0.08em;
+}
+.spot-badge {
+  background: var(--red);
+  color: var(--paper);
+  font: 900 11px/1 var(--font-mono);
+  padding: 4px 8px;
+  transform: skewX(-10deg);
+}
+.spot-pager { display: flex; gap: 6px; margin-left: auto; }
+.spot-pager button {
+  width: 28px;
+  height: 28px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--paper);
+  font: 900 12px/1 var(--font-mono);
+  transition: background-color 0.12s, color 0.12s;
+}
+.spot-pager button:hover { background: var(--yellow); border-color: var(--yellow); }
+
+.spot-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 3px solid var(--ink);
+  background: var(--ink);
+}
+.spot-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.spot-media:hover img { transform: scale(1.05); }
+.spot-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(13, 13, 16, 0.26) 1px, transparent 1.2px);
+  background-size: 6px 6px;
+  mask-image: linear-gradient(to top, #000 0%, transparent 45%);
+  pointer-events: none;
+}
+.spot-onomatopoeia {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font: 900 16px/1 var(--font-mono);
+  padding: 5px 10px;
+  transform: rotate(-6deg);
+}
+
+.spot-body { padding: 16px 18px 18px; }
+.spot-meta {
+  font: 900 12px/1 var(--font-mono);
+  color: var(--red);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.spot-title {
+  font: 900 clamp(22px, 2.4vw, 30px)/1.15 var(--font-display);
+  margin-bottom: 8px;
+}
+.spot-summary {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.spot-tools, .card-tools, .modal-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.chip {
+  font: 800 11.5px/1 var(--font-mono);
+  padding: 4px 8px;
+  border: 2px solid var(--ink);
+  background: var(--paper-alt);
+  color: var(--ink);
+}
+.spot-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ==================== DIAGONAL MANGA MARQUEE ==================== */
+.marquee-wrap {
+  margin: 8px calc(clamp(20px, 3vw, 40px) * -1) 36px;
+  background: var(--ink);
+  color: var(--yellow);
+  border-top: 4px solid var(--ink);
+  border-bottom: 4px solid var(--red);
+  overflow: hidden;
+  padding: 11px 0;
+  transform: rotate(-1deg);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 32px;
+  font: 900 15px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  animation: ticker 28s linear infinite;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* ==================== SECTION HEADERS & FILTERS ==================== */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 4px solid var(--ink);
+}
+.section-title-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.sec-num {
+  background: var(--ink);
+  color: var(--yellow);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--red);
+  font: 900 28px/1 var(--font-mono);
+  padding: 8px 12px;
+  transform: skewX(-10deg);
+}
+.sec-kicker {
+  font: 900 11.5px/1 var(--font-mono);
+  color: var(--red);
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.section-head h2 {
+  font: 900 clamp(26px, 3.2vw, 40px)/1 var(--font-display);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font: 900 13.5px/1 var(--font-display);
+  transform: skewX(-8deg);
+  transition: transform 0.12s, background-color 0.12s, box-shadow 0.12s;
+}
+.filter-btn > * { transform: skewX(8deg); }
+.filter-btn b {
+  font: 900 11px/1 var(--font-mono);
+  background: var(--paper-alt);
+  padding: 2px 5px;
+  border: 1.5px solid var(--ink);
+}
+.filter-btn:hover { transform: skewX(-8deg) translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.filter-btn.active {
+  background: var(--ink);
+  color: var(--yellow);
+  box-shadow: 4px 4px 0 var(--red);
+}
+.filter-btn.active b { background: var(--red); color: var(--paper); border-color: var(--red); }
+
+.active-tech-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  font-weight: 800;
+}
+.active-tech-banner button {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 5px 10px;
+  font: 900 12px/1 var(--font-display);
+}
+
+/* ==================== ASYMMETRIC MANGA STORYBOARD GRID ==================== */
+.manga-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 54px;
+}
+
+.comic-card {
+  grid-column: span var(--span, 6);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 3.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform 0.16s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.16s;
+  position: relative;
+}
+.comic-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 9px 9px 0 var(--red);
+}
+
+.card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ratio, 16 / 10);
+  overflow: hidden;
+  border-bottom: 3.5px solid var(--ink);
+  background: var(--ink);
+  cursor: pointer;
+}
+.card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.comic-card:hover .card-media img { transform: scale(1.06); }
+
+/* Halftone comic shadow strip at bottom of artwork */
+.card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(13, 13, 16, 0.32) 1.1px, transparent 1.3px);
+  background-size: 6px 6px;
+  mask-image: linear-gradient(to top, #000 0%, transparent 42%);
+  pointer-events: none;
+}
+
+.ep-num {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  background: var(--ink);
+  color: var(--yellow);
+  font: 900 13px/1 var(--font-mono);
+  padding: 6px 10px;
+  border-right: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+
+.card-flag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  font: 900 11.5px/1 var(--font-display);
+  padding: 5px 9px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(2.5deg);
+}
+.flag-play { background: var(--red); color: var(--yellow); }
+.flag-award { background: var(--yellow); color: var(--ink); }
+.flag-time { background: var(--paper); color: var(--ink); font-family: var(--font-mono); }
+
+.card-sfx {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2;
+  background: var(--ink);
+  color: var(--yellow);
+  border: 2.5px solid var(--paper);
+  font: 900 13px/1 var(--font-mono);
+  padding: 4px 8px;
+  transform: rotate(-7deg) scale(0.85);
+  opacity: 0;
+  transition: opacity 0.16s, transform 0.16s;
+}
+.comic-card:hover .card-sfx {
+  opacity: 1;
+  transform: rotate(-7deg) scale(1);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 15px 16px 16px;
+}
+.card-cat {
+  font: 900 11.5px/1 var(--font-mono);
+  color: var(--red);
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.card-title {
+  font: 900 clamp(19px, 1.8vw, 24px)/1.15 var(--font-display);
+  margin-bottom: 8px;
+}
+.card-credit {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  font: 800 11px/1 var(--font-sans);
+  padding: 3px 7px;
+  margin-bottom: 8px;
+}
+.card-summary {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+  flex: 1;
+}
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 2px dashed rgba(13, 13, 16, 0.28);
+}
+
+/* ==================== SECTION 3: CREATOR DOSSIER ==================== */
+.dossier-section { margin-bottom: 54px; }
+.dossier-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.dossier-card {
+  border: var(--border-thick);
+  padding: clamp(20px, 2.5vw, 30px);
+}
+.dark-card {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 8px 8px 0 var(--red);
+}
+.light-card {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.dossier-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid rgba(245, 242, 232, 0.25);
+  margin-bottom: 16px;
+}
+.dossier-top h3 { font: 900 26px/1.1 var(--font-display); }
+.school-line { font-size: 13px; color: var(--yellow); font-weight: 700; margin-top: 4px; }
+.rank-badge {
+  margin-left: auto;
+  background: var(--red);
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  font: 900 12px/1 var(--font-mono);
+  padding: 5px 8px;
+  transform: rotate(4deg);
+}
+.dossier-bio { font-size: 15px; line-height: 1.75; color: #EAE4D3; margin-bottom: 22px; }
+
+.awards-block h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 900 13px/1 var(--font-mono);
+  color: var(--yellow);
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+.awards-list { display: grid; gap: 10px; }
+.awards-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  background: rgba(245, 242, 232, 0.08);
+  border: 2px solid rgba(255, 230, 0, 0.55);
+  transition: background-color 0.14s, transform 0.14s;
+}
+.awards-list button:hover {
+  background: var(--yellow);
+  color: var(--ink);
+  transform: translateX(4px);
+}
+.awards-list strong { font: 900 14px/1.2 var(--font-display); display: block; }
+.awards-list span { font-size: 12px; opacity: 0.88; }
+
+.matrix-title {
+  font: 900 20px/1.1 var(--font-display);
+  margin-bottom: 18px;
+}
+.matrix-title span { font: 800 11px/1 var(--font-mono); color: var(--red); margin-left: 6px; }
+
+.skill-bars { display: grid; gap: 14px; margin-bottom: 22px; }
+.skill-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.skill-label strong { font: 900 14px/1.2 var(--font-display); }
+.skill-label span { font: 800 11.5px/1 var(--font-mono); color: var(--ink-soft); }
+.gauge {
+  height: 15px;
+  background: var(--paper-alt);
+  border: 2.5px solid var(--ink);
+  overflow: hidden;
+}
+.gauge span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(-45deg, var(--yellow) 0 10px, #ECD400 10px 20px);
+  border-right: 3px solid var(--ink);
+}
+.gauge.red span {
+  background: repeating-linear-gradient(-45deg, var(--red) 0 10px, #DF182B 10px 20px);
+}
+
+.tech-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 2px dashed rgba(13, 13, 16, 0.3);
+}
+.tech-pill {
+  padding: 6px 11px;
+  border: 2.5px solid var(--ink);
+  background: var(--paper);
+  font: 900 12px/1 var(--font-mono);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.12s, background-color 0.12s, color 0.12s;
+}
+.tech-pill:hover, .tech-pill.active {
+  background: var(--ink);
+  color: var(--yellow);
+  transform: translate(-2px, -2px);
+}
+
+/* ==================== SECTION 4: BRUTALIST CONTACT SPREAD ==================== */
+.contact-spread {
+  background: var(--ink);
+  color: var(--paper);
+  border: var(--border-thick);
+  box-shadow: 10px 10px 0 var(--yellow);
+  padding: clamp(24px, 3.5vw, 40px);
+}
+.contact-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: center;
+}
+.contact-kicker {
+  display: inline-block;
+  background: var(--red);
+  color: var(--paper);
+  font: 900 11.5px/1 var(--font-mono);
+  padding: 5px 9px;
+  transform: skewX(-10deg);
+  margin-bottom: 10px;
+}
+.contact-left h2 { font: 900 clamp(28px, 3.5vw, 44px)/1.05 var(--font-display); margin-bottom: 10px; }
+.contact-left p { color: #DDD7C5; font-size: 14.5px; }
+
+.email-plate {
+  display: block;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--yellow);
+  padding: 14px 18px;
+  font: 900 clamp(16px, 2vw, 24px)/1.1 var(--font-mono);
+  margin-bottom: 16px;
+  word-break: break-all;
+  transition: background-color 0.15s;
+}
+.email-plate:hover { background: var(--yellow); }
+.contact-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.manga-footer {
+  width: var(--max-w);
+  margin: 0 auto 36px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font: 900 12px/1.4 var(--font-mono);
+  color: var(--ink);
+}
+.manga-footer a { text-decoration: underline; text-underline-offset: 3px; }
+.manga-footer a:hover { color: var(--red); }
+
+/* ==================== NATIVE MODAL DIALOG (DETAILS & CINEMA) ==================== */
+dialog.manga-modal {
+  padding: 0;
+  border: var(--border-thick);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 12px 12px 0 var(--red);
+  width: min(94vw, 860px);
+  max-height: 90dvh;
+  overflow: auto;
+}
+dialog.manga-modal:modal {
+  overscroll-behavior: contain;
+}
+dialog.manga-modal::backdrop {
+  background: rgba(13, 13, 16, 0.84);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+dialog.manga-modal.cinema {
+  width: min(94vw, 1020px);
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--yellow);
+  box-shadow: 12px 12px 0 var(--red);
+}
+
+.modal-shell {
+  position: relative;
+  padding: clamp(18px, 3vw, 30px);
+}
+.modal-close {
+  position: absolute;
+  top: clamp(14px, 2vw, 22px);
+  right: clamp(14px, 2vw, 22px);
+  z-index: 6;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--red);
+  color: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.12s, background-color 0.12s;
+}
+.cinema .modal-close { border-color: var(--paper); box-shadow: 4px 4px 0 var(--yellow); }
+.modal-close:hover { background: var(--yellow); color: var(--ink); transform: translate(-2px, -2px); }
+
+.detail-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 4px solid var(--ink);
+}
+.detail-head { padding-right: 44px; }
+.detail-cover {
+  border: 3.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--ink);
+}
+.detail-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.detail-head h1 {
+  font: 900 clamp(26px, 3.6vw, 40px)/1.08 var(--font-display);
+  margin: 8px 0 8px;
+}
+.detail-sub { font-size: 15px; font-weight: 700; color: var(--ink-soft); margin-bottom: 12px; }
+.detail-credit {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--yellow);
+  font: 900 12px/1 var(--font-display);
+  padding: 5px 10px;
+  margin-bottom: 12px;
+  transform: skewX(-8deg);
+}
+
+.detail-sec { margin-top: 18px; }
+.detail-sec h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 900 14px/1 var(--font-display);
+  padding: 6px 12px;
+  margin-bottom: 10px;
+}
+.detail-sec h2 span { color: var(--yellow); font-family: var(--font-mono); }
+.detail-sec p { font-size: 15px; line-height: 1.72; color: var(--ink-soft); }
+.detail-sec p + p { margin-top: 8px; }
+
+.detail-award {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  font: 900 14px/1.4 var(--font-display);
+}
+
+.chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.chap-card {
+  text-align: left;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  overflow: hidden;
+  transition: transform 0.14s, box-shadow 0.14s;
+}
+.chap-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--red); }
+.chap-still { position: relative; display: block; aspect-ratio: 16 / 10; background: var(--ink); overflow: hidden; }
+.chap-still img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.chap-still span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--ink);
+  color: var(--yellow);
+  font: 900 11px/1 var(--font-mono);
+  padding: 3px 6px;
+}
+.chap-name { display: block; padding: 7px 8px; font: 800 12.5px/1.25 var(--font-sans); }
+
+.screens-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.screens-row img, .single-preview {
+  width: 100%;
+  display: block;
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.single-preview { margin-top: 16px; }
+
+.detail-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 3px solid var(--ink);
+}
+.detail-foot small { font-size: 12.5px; color: var(--ink-soft); font-weight: 600; }
+
+/* Video Cinema Modal */
+.cinema-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 48px 16px 0;
+}
+.cinema-head h1 { font: 900 clamp(20px, 2.5vw, 28px)/1.1 var(--font-display); color: var(--yellow); }
+.cinema-head span { font: 800 12.5px/1 var(--font-mono); color: var(--paper); background: var(--red); padding: 4px 8px; }
+
+.cinema-layout { display: grid; gap: 16px; }
+.cinema-layout.portrait { grid-template-columns: minmax(220px, 340px) minmax(0, 1fr); align-items: start; }
+#manga-video {
+  display: block;
+  width: 100%;
+  max-height: 66dvh;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 3px solid var(--paper);
+}
+.cinema-layout.portrait #manga-video { aspect-ratio: 9 / 16; max-height: 74dvh; }
+
+.cinema-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.cinema-layout.portrait .cinema-jumps {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-height: 74dvh;
+  overflow: auto;
+  padding-right: 4px;
+}
+.jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #1B1B22;
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  font: 800 13px/1.2 var(--font-sans);
+  transition: background-color 0.12s, color 0.12s;
+}
+.jump-btn span { color: var(--yellow); font-family: var(--font-mono); }
+.jump-btn:hover, .jump-btn.watching {
+  background: var(--red);
+  border-color: var(--yellow);
+  color: var(--paper);
+}
+.cinema-error { color: var(--yellow); font-weight: 700; margin-top: 8px; }
+.cinema-error a { color: var(--red); text-decoration: underline; }
+
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
+@media (max-width: 980px) {
+  .hero-spread { grid-template-columns: 1fr; }
+  .spotlight-panel { transform: none; }
+  .dossier-grid, .contact-inner, .detail-banner { grid-template-columns: 1fr; }
+  .comic-card { grid-column: span 6 !important; }
+  .chapters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .masthead-inner {
+    min-height: 52px;
+    padding: 8px 0;
+    gap: 8px 10px;
+    flex-wrap: wrap;
+  }
+  .brand-badge { padding: 4px 6px; font-size: 11px; }
+  .brand-name { font-size: 18px; }
+  .brand-name small, .mast-link .mini-count, .sfx-btn span { display: none; }
+  .mast-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(245, 242, 232, 0.2);
+  }
+  .mast-link { font-size: 13px; padding: 5px 4px; }
+  .sfx-btn { padding: 5px 8px; }
+  .switch-classic { padding: 6px 10px; font-size: 12px; box-shadow: 3px 3px 0 var(--red); }
+  .manga-page { width: 96vw; margin: 12px auto 40px; padding: 16px; box-shadow: 6px 6px 0 var(--ink); }
+  .crop-marks { display: none; }
+  .comic-card { grid-column: span 12 !important; }
+  .hero-stats { gap: 8px; }
+  .detail-head { padding-right: 0; }
+  .cinema-layout.portrait { grid-template-columns: 1fr; }
+  .screens-row { grid-template-columns: 1fr; }
+}
