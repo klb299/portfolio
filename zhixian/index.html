@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>织弦·青冥 (SILK &amp; SHARD) — 白宇航独立策划与制作</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 28% 20%, #2a3136 0%, #1a2024 60%, #111518 100%);
+      color: #f3ebd9;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .stage {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      padding: 16px;
+    }
+    .phone-frame {
+      position: relative;
+      width: 390px;
+      height: 844px;
+      max-height: 94vh;
+      aspect-ratio: 390 / 844;
+      border-radius: 42px;
+      padding: 10px;
+      background: linear-gradient(145deg, #3c3a36 0%, #1d1e20 50%, #2b2926 100%);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.58),
+        0 0 0 1px rgba(212, 165, 72, 0.30),
+        inset 0 1px 2px rgba(255, 255, 255, 0.14);
+    }
+    .screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #f2ead9;
+    }
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    /* 浅色宣纸主题微信原生右上角胶囊按钮（高雅浅底黑标规范） */
+    .wx-capsule {
+      position: absolute;
+      top: 48px;
+      right: 10px;
+      width: 87px;
+      height: 32px;
+      border-radius: 16px;
+      background: rgba(248, 243, 232, 0.78);
+      border: 1px solid rgba(26, 36, 43, 0.16);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .wx-capsule .dots {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+    }
+    .wx-capsule .dots span {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #1a242b;
+    }
+    .wx-capsule .dots span:nth-child(2) {
+      width: 6px;
+      height: 6px;
+    }
+    .wx-capsule .sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(26, 36, 43, 0.18);
+    }
+    .wx-capsule .close-ring {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1.6px solid #1a242b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wx-capsule .close-ring::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #1a242b;
+    }
+    .status-time {
+      position: absolute;
+      top: 14px;
+      left: 24px;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(248, 243, 232, 0.90);
+      text-shadow: 0 1px 3px rgba(15, 24, 30, 0.55);
+      pointer-events: none;
+      z-index: 10;
+    }
+    .wx-toast {
+      position: absolute;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%) translateY(12px);
+      max-width: calc(100% - 32px);
+      background: rgba(26, 36, 43, 0.94);
+      border: 1px solid rgba(212, 165, 72, 0.65);
+      color: #f8f3e8;
+      font-size: 12px;
+      line-height: 1.48;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      white-space: normal;
+      word-break: break-word;
+      z-index: 20;
+    }
+    .wx-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .sidebar {
+      max-width: 288px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sidebar h1 {
+      font-family: "Songti SC", "STSong", Georgia, serif;
+      font-size: 30px;
+      color: #f3ebd9;
+      letter-spacing: 3px;
+    }
+    .sidebar .sub {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #d4a548;
+      margin-top: 4px;
+    }
+    .card {
+      background: rgba(248, 243, 232, 0.06);
+      border: 1px solid rgba(212, 165, 72, 0.28);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      line-height: 1.68;
+      color: #dad3c5;
+    }
+    .card strong { color: #f5efe2; }
+    .card em { color: #e2b862; font-style: normal; }
+    @media (max-width: 820px) {
+      .sidebar { display: none; }
+      .phone-frame { width: min(390px, 96vw); height: auto; }
+    }
+  .phone-frame { width: min(390px, 43.44dvh); height:auto; flex:none; }
+    @media (max-width:820px), (max-height:540px) {
+      .sidebar { display:none }
+      .stage { padding:0 }
+      .phone-frame { width:min(100vw,46.2dvh);max-height:none;padding:0;border-radius:0 }
+      .screen { border-radius:0 }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="phone-frame">
+      <div class="screen">
+        <div class="status-time">9:41</div>
+        <div class="wx-capsule" aria-hidden="true">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="sep"></div>
+          <div class="close-ring"></div>
+        </div>
+        <canvas id="game-canvas"></canvas>
+        <div id="wx-toast" class="wx-toast"></div>
+      </div>
+    </div>
+    <aside class="sidebar">
+      <div>
+        <h1>织弦·青冥</h1>
+        <div class="sub">微信小游戏 · 白宇航独立策划与制作</div>
+      </div>
+      <div class="card">
+        <strong>拉弦与合阵</strong><br>
+        按住画卷向后拖动，观察白鹤撞墙后的折返路线。松手让白鹤飞出，沿途留下金丝。<br><br>
+        下一次瞄准时，让虚线穿过之前的金丝。看到敌人被金环标记后松手，就能合阵围攻。
+      </div>
+      <div class="card">
+        <strong>弹反与奥义</strong><br>
+        让敌人的墨珠撞上金丝，就能反击。右下角的能量蓄满后，点击图标或按 <code>Space</code> 释放奥义。
+      </div>
+    </aside>
+  </div>
+  <script src="wx-adapter.js"></script>
+  <script src="bundle.js"></script>
+</body>
+</html>
+

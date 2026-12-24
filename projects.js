@@ -88,6 +88,23 @@ const projects = [
     chapters: window.gongqueVideo?.chapters || []
   },
   {
+    id: 'zhixian', name: '织弦·青冥', icon: 'game',
+    category: '水墨动作游戏', platform: '微信小游戏',
+    credit: '由我独立策划与制作',
+    summary: '向后拉弦，松手让白鹤掠过画卷，留下一道金丝。下一次飞行时穿过旧线，把敌人圈进阵中。',
+    focus: 50, mobile: 50, light: true,
+    url: 'zhixian/index.html',
+    screens: ['开局选择奥义和模式', '拖拽预览折返路线', '白鹤留下丝线后再次瞄准'],
+    playHint: '浏览器直接试玩，支持单指或鼠标拖拽',
+    subtitle: '单指弹射与合阵围攻 · 微信小游戏',
+    role: '独立游戏策划与开发',
+    work: '我围绕「上一笔能为下一笔做什么」设计了战斗规则。白鹤留下的金丝既能弹回墨珠，也能用来合阵。我实现了碰壁反弹、轨迹相交和阵内判定，并在拖拽时放慢时间，提前标出能围住的敌人。',
+    detail: '面对正面举盾的瓷傀，可以借墙折返，让飞行轨迹与旧线相交，绕过护盾发动合阵。开局可从三种奥义中选一种，例如用「乾坤收卷」把分散的敌人聚到一起。闯关途中还能搭配秘纹，强化不同打法。',
+    tools: ['JavaScript', 'Canvas 2D', '微信小游戏 API'],
+    usage: '独立设计战斗规则与成长系统，用 JavaScript 实现弹射、闭环判定和锁敌预览。',
+    chapters: []
+  },
+  {
     id: 'otter', name: '獭獭小屋', icon: 'game', portrait: true,
     category: '休闲陪伴游戏', platform: 'Android',
     summary: '给小水獭取个名字，和它一起住进湖边小屋。拆一件包裹，画一张明信片，或折架纸飞机去旅行。',

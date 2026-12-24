@@ -390,9 +390,9 @@ function showDetails() {
     ${chapters ? `<h3>${videoType(p) + '片段'}</h3><div class="chapters">${chapters}</div>` : ''}
     ${p.url ? `<div class="panel-foot">
       <a class="btn primary" href="${p.url}" target="_blank" rel="noopener">${icon('game')}在线试玩</a>
-      <small>无需登录，使用演示数据，进度保存在当前浏览器</small>
+      <small>${p.playHint || '无需登录，使用演示数据，进度保存在当前浏览器'}</small>
     </div>
-    <img class="game-preview" src="assets/${p.id}-preview.webp" alt="${p.name}首页，展示任务、签到和徽章">` : `
+${p.screens ? '<div style="display:flex;gap:2%">' + p.screens.map((alt,i) => `<img class="game-preview" style="width:32%" src="assets/${p.id}-${i}.png" alt="${alt}">`).join('') + '</div>' : `<img class="game-preview" src="assets/${p.id}-preview.webp" alt="${p.name}首页，展示任务、签到和徽章">`}` : `
     <div class="panel-foot">
       ${p.duration ? `<button class="btn primary" id="full">${icon('play')}${'播放完整' + videoType(p)}</button>` : '<p>演示视频待补充</p>'}
       <small>${p.shortFilm ? '封面取自原始渲染帧' : p.id === 'otter' ? '封面取自游戏开场插画' : p.film ? '封面截自混剪作品' : p.concept ? '项目封面为 AI 生成的概念图' : '项目封面截自演示视频'}</small>
